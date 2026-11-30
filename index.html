@@ -3,1821 +3,1215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PKR Gaming & Rewards Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title id="pageDocTitle">W-G Corporation — Official Earning & Investment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
-      --primary: #7a0c1d;
-      --primary-dark: #520612;
-      --accent: #f59e0b;
-      --accent-green: #16a34a;
-      --bg: #f4f5f7;
+      --primary: #0f4c81;
+      --secondary: #1e88e5;
+      --auth-primary: #0f4c81;
+      --auth-secondary: #1e88e5;
+      --primary-grad: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      --auth-grad: linear-gradient(135deg, var(--auth-primary) 0%, var(--auth-secondary) 100%);
+      --bg: #f8fafc;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #dc2626;
-      --radius: 12px;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: #111827;
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      background: var(--bg);
-      position: relative;
-      padding-bottom: 76px;
-      box-shadow: 0 0 40px rgba(0,0,0,0.45);
-      overflow-x: hidden;
-    }
-
-    /* Live Status Pill */
-    .live-indicator {
-      position: fixed;
-      top: 8px;
-      right: 10px;
-      z-index: 9999;
-      background: rgba(17, 24, 39, 0.88);
-      color: #fff;
-      font-size: 10px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      pointer-events: none;
-    }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    /* Top Download Strip */
-    .top-download-bar {
-      background: #141414;
-      color: #fff;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      gap: 8px;
-    }
-    .top-download-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-    .bonus-pill {
-      background: #fbbf24;
-      color: #111827;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 10px;
-    }
-    .dl-btn {
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      color: #fff;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 10px;
-      cursor: pointer;
-    }
-
-    /* Main Header */
-    .main-header {
-      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.4px;
-    }
-    .brand-badge {
-      background: #fff;
-      color: var(--primary);
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 14px;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-outline-light {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.75);
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-solid-light {
-      background: #fff;
-      border: none;
-      color: var(--primary);
-      padding: 6px 11px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .wallet-chip {
-      background: rgba(255,255,255,0.16);
-      padding: 5px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    /* Banners */
-    .banner-wrap {
-      padding: 10px 12px 4px;
-    }
-    .banner-box {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: linear-gradient(135deg, #3b0764, #7a0c1d);
-      min-height: 146px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .banner-box img {
-      width: 100%;
-      height: 154px;
-      object-fit: cover;
-      display: block;
-    }
-    .banner-overlay-text {
-      padding: 18px;
-      color: #fff;
-      text-align: center;
-      width: 100%;
-    }
-    .banner-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 7px;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #cbd5e1;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .dot.active {
-      width: 18px;
-      background: var(--primary);
-    }
-
-    /* Notice Ticker */
-    .ticker-bar {
-      margin: 6px 12px;
-      background: #fff;
-      border-radius: 9px;
-      padding: 7px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      border: 1px solid var(--border);
-    }
-    .ticker-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #374151;
-      font-weight: 500;
-    }
-
-    /* Category Tabs */
-    .cat-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 8px 12px;
-      scrollbar-width: none;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-    .cat-tabs::-webkit-scrollbar { display: none; }
-    .cat-tab {
-      flex: 0 0 auto;
-      padding: 7px 13px;
-      border-radius: 10px;
-      background: #f3f4f6;
-      color: #374151;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-    .cat-tab.active {
-      background: #fef2f2;
-      color: var(--primary);
-      border-color: var(--primary);
-      font-weight: 700;
-    }
-
-    /* Section Title & Games Grid */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 12px 8px;
-    }
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 0 12px 14px;
-    }
-    .game-card {
-      border-radius: 12px;
-      overflow: hidden;
-      background: #1f2937;
-      color: #fff;
-      position: relative;
-      min-height: 118px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      transition: transform 0.14s ease;
-    }
-    .game-card:active { transform: scale(0.97); }
-    .game-tag {
-      align-self: flex-start;
-      background: rgba(0,0,0,0.38);
-      font-size: 9px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .game-name {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.25;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-    }
-    .game-sub {
-      font-size: 9px;
-      opacity: 0.9;
-  }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #e2e8f0; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+    .app-container { width: 100%; max-width: 480px; background: var(--bg); min-height: 100vh; position: relative; padding-bottom: 80px; box-shadow: 0 0 30px rgba(0,0,0,0.1); overflow-x: hidden; }
     
-    /* Cards & Forms */
-    .page-view { display: none; padding: 12px; }
-    .page-view.active { display: block; }
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .input-group { margin-bottom: 10px; }
-    .input-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 4px;
-    }
-    .input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 9px;
-      font-size: 12px;
-      background: #fff;
-      color: var(--text);
-    }
-    .input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-    .btn-primary {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 9px;
-      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-green {
-      background: var(--accent-green);
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-red {
-      background: var(--danger);
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-amber {
-      background: #d97706;
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-sm {
-      padding: 5px 9px;
-      font-size: 11px;
-      border-radius: 7px;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .hidden { display: none !important; }
+    .btn { border: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary-grad); color: #fff; width: 100%; box-shadow: 0 4px 15px rgba(15, 76, 129, 0.28); }
+    .btn-auth { background: var(--auth-grad); color: #fff; width: 100%; box-shadow: 0 4px 15px rgba(15, 76, 129, 0.28); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); width: 100%; }
+    .btn-auth-outline { background: transparent; border: 1.5px solid var(--auth-primary); color: var(--auth-primary); width: 100%; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input-box { display: flex; align-items: center; background: #f1f5f9; border: 1px solid var(--border); border-radius: 12px; padding: 0 14px; }
+    .input-box i { color: var(--primary); margin-right: 10px; }
+    .input-box input, .input-box select, .input-box textarea { width: 100%; border: none; background: transparent; padding: 13px 0; font-size: 14px; outline: none; color: var(--text); }
 
-    /* Deposit Preset Grid */
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .preset-btn {
-      border: 1px solid #d1d5db;
-      background: #fff;
-      border-radius: 9px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .preset-btn.selected {
-      border-color: var(--primary);
-      background: #fef2f2;
-    }
-    .preset-amt { font-size: 12px; font-weight: 700; color: #111827; }
-    .preset-bonus { font-size: 10px; font-weight: 700; color: #d97706; }
+    /* Auth Screen (Dynamic Auth Theme) */
+    .auth-wrapper { min-height: 100vh; background: var(--auth-grad); padding: 24px 20px; display: flex; flex-direction: column; justify-content: center; }
+    .brand-pill { background: #fff; border-radius: 18px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; margin-bottom: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    .brand-logo { width: 46px; height: 46px; border-radius: 12px; background: var(--auth-grad); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; }
+    .auth-card { background: #fff; border-radius: 24px; padding: 26px 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+    .badge-pill { background: #facc15; color: #713f12; font-size: 11px; font-weight: 800; padding: 5px 14px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
 
-    .easypaisa-box {
-      background: #ecfdf5;
-      border: 1px solid #86efac;
-      border-radius: 10px;
-      padding: 11px;
-      margin-bottom: 12px;
-      font-size: 12px;
-    }
+    /* Header & Ticker */
+    .top-header { background: var(--primary-grad); padding: 14px 16px 24px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; color: #fff; }
+    .ticker-bar { background: rgba(255,255,255,0.95); color: var(--text); border-radius: 12px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; margin-bottom: 14px; overflow: hidden; }
+    .ticker-tag { color: var(--primary); font-weight: 800; white-space: nowrap; }
+    .ticker-text { white-space: nowrap; animation: scrollLeft 18s linear infinite; }
+    @keyframes scrollLeft { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 480px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 0;
-      z-index: 120;
-    }
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #6b7280;
-      cursor: pointer;
-    }
-    .nav-item.active {
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .nav-icon { font-size: 17px; }
+    /* Banner Slider */
+    .banner-slider { position: relative; width: 100%; height: 165px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .banner-slide { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .banner-slide.active { display: block; }
+    .banner-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: #fff; padding: 12px; font-size: 13px; font-weight: 700; }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 500;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      width: 100%;
-      max-width: 430px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 14px;
-      padding: 16px;
-      position: relative;
-    }
-    .modal-close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: #f3f4f6;
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    /* Quick Actions & Balance Card */
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #fff; margin: -16px 16px 16px; padding: 14px 10px; border-radius: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); position: relative; z-index: 2; }
+    .q-item { text-align: center; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text); }
+    .q-icon { width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; } 
+    balance-card { background: var(--primary-grad); margin: 0 16px 18px; border-radius: 20px; padding: 20px; color: #fff; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); }
+    .bal-amount { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+    .bal-sub { font-size: 12px; opacity: 0.9; margin-bottom: 16px; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-box { background: rgba(255,255,255,0.18); padding: 12px; border-radius: 14px; text-align: center; backdrop-filter: blur(4px); }
+    .stat-box h4 { font-size: 18px; font-weight: 800; }
+    .stat-box span { font-size: 11px; opacity: 0.9; }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #111827;
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.22s ease;
-      z-index: 999;
-      white-space: nowrap;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    /* Plans Cards */
+    .section-title { padding: 0 16px; margin-bottom: 12px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .section-title::before { content: ''; width: 4px; height: 18px; background: var(--primary); border-radius: 4px; }
+    .plan-card { background: #fff; margin: 0 16px 14px; border-radius: 18px; padding: 16px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .plan-top { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .plan-img { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .plan-info { flex: 1; }
+    .plan-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .plan-name { font-size: 16px; font-weight: 800; }
+    .cycle-badge { background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; }
+    .plan-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .profit-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .p-pill { background: #f1f5f9; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--text); }
+    .plan-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
 
-    .badge-status {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-    }
-    .st-pending { background: #fef3c7; color: #92400e; }
-    .st-approved { background: #dcfce7; color: #166534; }
-    .st-rejected { background: #fee2e2; color: #991b1b; }
+    /* Bottom Nav */
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 0; z-index: 50; }
+    .nav-btn { text-align: center; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .nav-btn i { font-size: 18px; }
+    .nav-btn.active { color: var(--primary); font-weight: 800; }
 
-    .list-row {
-      border-bottom: 1px solid #f3f4f6;
-      padding: 9px 0;
-      font-size: 11px;
-    }
-    .list-row:last-child { border-bottom: none; }
+    /* Floating Support */
+    .float-support { position: fixed; bottom: 75px; right: calc(50% - 225px); width: 48px; height: 48px; border-radius: 50%; background: var(--primary-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); cursor: pointer; z-index: 45; text-decoration: none; }
+    @media (max-width: 480px) { .float-support { right: 16px; } }
 
-    .table-mini {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-    }
-    .table-mini th, .table-mini td {
-      padding: 7px 6px;
-      border-bottom: 1px solid #e5e7eb;
-      text-align: left;
-    }
-    .table-mini th { background: #f9fafb; font-weight: 700; }
+    /* Tables & Lists */
+    .card-box { background: #fff; margin: 0 16px 16px; border-radius: 18px; padding: 16px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th { text-align: left; color: var(--primary); padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 4px; border-bottom: 1px solid #f1f5f9; }
+    .status-approved { color: var(--success); font-weight: 700; }
+    .status-rejected { color: var(--danger); font-weight: 700; }
+    .status-pending { color: #f59e0b; font-weight: 700; }
+
+    /* Modals */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; backdrop-filter: blur(3px); }
+    .modal-box { background: #fff; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; border-radius: 22px; padding: 20px; position: relative; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; color: var(--danger); border: none; font-weight: 800; cursor: pointer; }
+
+    /* Admin Tabs & Color Pickers */
+    .admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .a-tab { padding: 8px 14px; border-radius: 20px; background: #f1f5f9; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; border: none; }
+    .a-tab.active { background: var(--primary); color: #fff; }
+    .admin-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 12px; }
+    .color-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; background: #f8fafc; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
+    .color-row input[type="color"] { width: 42px; height: 32px; border: none; background: transparent; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="live-indicator">
-    <span class="live-dot"></span>
-    <span id="syncStatus">LIVE SYNC</span>
-  </div>
 
-  <div class="app-shell" id="appShell">
-    <!-- Top Download Strip -->
-    <div class="top-download-bar" id="topPromoBar">
-      <div class="top-download-left">
-        <span style="cursor:pointer;" onclick="document.getElementById('topPromoBar').style.display='none'">✕</span>
-        <span>🪙 DOWNLOAD APP BONUS</span>
-        <span class="bonus-pill">77+</span>
+<div class="app-container">
+  <!-- ==================== 1. AUTHENTICATION VIEW ==================== -->
+  <div id="authSection" class="auth-wrapper">
+    <div class="brand-pill">
+      <div class="brand-logo" id="authLogoShort">W-G</div>
+      <div>
+        <h3 class="dynamic-brand-name" style="color: var(--auth-primary); font-weight: 800; font-size: 18px;">W-G Corporation</h3>
+        <p style="font-size: 12px; color: var(--muted);">Official Earning & Investment</p>
       </div>
-      <button class="dl-btn" onclick="showToast('Web App Ready! Add to Home Screen for instant access.')">Download now</button>
     </div>
 
-    <!-- Main Header -->
-    <header class="main-header">
-      <div class="brand-box" onclick="switchTab('home')">
-        <span style="font-size:16px;">⇒</span>
-        <div class="brand-badge">P</div>
-        <span id="siteBrandTitle">PKR HUB</span>
+    <!-- Login Card -->
+    <div id="loginCard" class="auth-card">
+      <div style="text-align: center; margin-bottom: 18px;">
+        <span class="badge-pill">WELCOME BACK</span>
+        <h2 style="color: var(--auth-primary); font-weight: 800;">SIGN IN</h2>
+        <p style="font-size: 12px; color: var(--muted);">Sign in with Phone Number or Email</p>
+      </div>
+      <div class="input-group">
+        <div class="input-box"><i class="fa-solid fa-user" style="color:var(--auth-primary);"></i><input type="text" id="loginIdentifier" placeholder="Phone Number or Email"></div>
+      </div>
+      <div class="input-group">
+        <div class="input-box"><i class="fa-solid fa-lock" style="color:var(--auth-primary);"></i><input type="password" id="loginPassword" placeholder="Enter Password"></div>
+      </div>
+      <button class="btn btn-auth" onclick="handleLogin()">Sign In</button>
+      <p style="text-align: center; font-size: 12px; color: var(--muted); margin: 14px 0 10px;">Don't have an account?</p>
+      <button class="btn btn-auth-outline" onclick="toggleAuth('register')">Register</button>
+    </div>
+
+    <!-- Register Card -->
+    <div id="registerCard" class="auth-card hidden">
+      <div style="text-align: center; margin-bottom: 16px;">
+        <span class="badge-pill">WELCOME BONUS RS 100</span>
+        <h2 style="color: var(--auth-primary); font-weight: 800;">CREATE ACCOUNT</h2>
+        <p style="font-size: 12px; color: var(--muted);">Join <span class="dynamic-brand-name">W-G Corporation</span> and start earning</p>
+      </div>
+      <div class="input-group"><div class="input-box"><i class="fa-solid fa-user" style="color:var(--auth-primary);"></i><input type="text" id="regName" placeholder="Enter your full name"></div></div>
+      <div class="input-group"><div class="input-box"><i class="fa-solid fa-mobile-screen" style="color:var(--auth-primary);"></i><input type="text" id="regPhone" placeholder="Phone (03001234567)"></div></div>
+      <div class="input-group"><div class="input-box"><i class="fa-solid fa-envelope" style="color:var(--auth-primary);"></i><input type="email" id="regEmail" placeholder="Email address (optional)"></div></div>
+      <div class="input-group"><div class="input-box"><i class="fa-solid fa-lock" style="color:var(--auth-primary);"></i><input type="password" id="regPass" placeholder="Enter password"></div></div>
+      <div class="input-group"><div class="input-box"><i class="fa-solid fa-lock" style="color:var(--auth-primary);"></i><input type="password" id="regPassConfirm" placeholder="Re-enter password"></div></div>
+      <div class="input-group">
+        <div class="input-box">
+          <i class="fa-solid fa-shield-halved" style="color:var(--auth-primary);"></i>
+          <input type="text" id="regCaptchaInput" placeholder="Enter code">
+          <span id="captchaCode" style="background:#e2e8f0; padding:4px 10px; border-radius:6px; font-weight:800; letter-spacing:2px; text-decoration: line-through;">8935</span>
+        </div>
+      </div>
+      <div class="input-group"><div class="input-box"><i class="fa-solid fa-tag" style="color:var(--auth-primary);"></i><input type="text" id="regInvite" placeholder="Invite Code (Optional)"></div></div>
+      <button class="btn btn-auth" onclick="handleRegister()">Sign Up</button>
+      <p style="text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px;">Already have an account? <a href="#" onclick="toggleAuth('login')" style="color:var(--auth-primary); font-weight:700;">Sign In</a></p>
+    </div>
+        </div>
+                           <!-- ==================== 2. MAIN APP SECTIONS ==================== -->
+  <div id="mainApp" class="hidden">
+
+    <!-- TAB 1: HOME -->
+    <div id="tab-home" class="tab-content">
+      <div class="top-header">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="dynamic-brand-name" style="font-weight:800; font-size:16px; letter-spacing:0.3px;">W-G Corporation</span>
+          <span style="font-size:11px; background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:20px;">VIP Portal</span>
+        </div>
+        <div class="ticker-bar">
+          <span class="ticker-tag">Live 🎉</span>
+          <div style="overflow:hidden; width:100%;">
+            <div id="liveTickerText" class="ticker-text">Congratulations! Member 0319***784 withdrew Rs 2,500 • Member 0301***786 withdrew Rs 4,200!</div>
+          </div>
+        </div>
+        <div class="banner-slider" id="bannerContainer"></div>
       </div>
 
-      <div class="header-actions" id="guestHeaderBtns">
-        <button class="btn-outline-light" onclick="openAuthModal('login')">Login</button>
-        <button class="btn-solid-light" onclick="openAuthModal('register')">Register</button>
-      </div> 
-      <div class="header-actions" id="userHeaderBtns" style="display:none;">
-        <div class="wallet-chip" onclick="openDepositModal()">
-          <span>Rs</span>
-          <span id="headerBalance">0.00</span>
-        </div>
-        <button class="btn-solid-light" onclick="openDepositModal()">+ Deposit</button>
-      </div>
-    </header>
-
-    <!-- HOME VIEW -->
-    <section class="page-view active" id="view-home" style="padding:0;">
-      <!-- Banner Slider -->
-      <div class="banner-wrap">
-        <div class="banner-box" id="bannerBox"></div>
-        <div class="banner-dots" id="bannerDots"></div>
+      <div class="quick-grid">
+        <div class="q-item" onclick="openModal('depositModal')"><div class="q-icon" style="background:#dcfce7; color:#15803d;">Rs</div>Recharge</div>
+        <div class="q-item" onclick="openModal('withdrawModal')"><div class="q-icon" style="background:#fee2e2; color:#b91c1c;">Rs</div>Withdraw</div>
+        <div class="q-item" onclick="switchTab('task')"><div class="q-icon" style="background:#e0f2fe; color:#0369a1;"><i class="fa-solid fa-clipboard-list"></i></div>Task</div>
+        <div class="q-item" onclick="dailyCheckIn()"><div class="q-icon" style="background:#fef3c7; color:#b45309;"><i class="fa-solid fa-calendar-check"></i></div>Check-in</div>
       </div>
 
-      <!-- Notice Ticker -->
-      <div class="ticker-bar" onclick="switchTab('support')">
-        <span>🔊</span>
-        <div class="ticker-text" id="tickerText">
-          Rs 100 deposit par +20 bonus! Easypaisa (03010901786 - Qutab shar) • Official Telegram @Helpcentre14
-        </div>
-      </div>
-
-      <!-- Category Tabs -->
-      <div class="cat-tabs" id="catTabs">
-        <div class="cat-tab active" data-cat="Hot" onclick="selectCategory('Hot', this)">🔥 Hot</div>
-        <div class="cat-tab" data-cat="Demo" onclick="selectCategory('Demo', this)">🎮 Demo</div>
-        <div class="cat-tab" data-cat="Mini Games" onclick="selectCategory('Mini Games', this)">🧩 Mini Games</div>
-        <div class="cat-tab" data-cat="Slot" onclick="selectCategory('Slot', this)">🎰 Slot</div>
-        <div class="cat-tab" data-cat="Poker" onclick="selectCategory('Poker', this)">🃏 Poker</div>
-        <div class="cat-tab" data-cat="Fishing" onclick="selectCategory('Fishing', this)">🐟 Fishing</div>
-        <div class="cat-tab" data-cat="Live" onclick="selectCategory('Live', this)">🎥 Live</div>
-        <div class="cat-tab" data-cat="Sports" onclick="selectCategory('Sports', this)">⚽ Sports</div>
-      </div>
-
-      <div class="section-head">
-        <div class="section-title" id="gamesSectionTitle">🔥 Hot Games</div>
-        <button class="btn-sm" onclick="openDepositModal()">Deposit + Bonus</button>
-      </div>
-
-      <div class="games-grid" id="gamesGrid"></div>
-    </section>
-
-    <!-- PROMO VIEW -->
-    <section class="page-view" id="view-promo">
-      <div class="card">
-        <div class="card-title">
-          <span>🎁 Promotions & Bonuses</span>
-          <span class="badge-status st-approved">ACTIVE</span>
-        </div>
-        <div class="list-row">
-          <b>Rs 100 Deposit = +20 Bonus</b><br/>
-          <span style="color:var(--muted);">Rs 500 = +77 | Rs 1,000 = +137 | Rs 5,000 = +297</span>
-        </div>
-        <div class="list-row">
-          <b>1x Wagering Withdrawal Rule</b><br/>
-          <span style="color:var(--muted);">Jitna deposit kiya hai utni amount ki games khelna zaroori hai withdrawal ke liye.</span>
-        </div>
-        <div class="list-row">
-          <b>Agent & Invite Rewards</b><br/>
-          <span style="color:var(--muted);">Doston ko invite karein aur commission rates ke mutabiq bonus kamayein.</span>
-        </div>
-        <button class="btn-primary" style="margin-top:10px;" onclick="openDepositModal()">Deposit Now & Claim Bonus</button>
-      </div>
-    </section>
-
-    <!-- INVITE VIEW -->
-    <section class="page-view" id="view-invite">
-      <div class="card">
-        <div class="card-title">🤝 Invite & Earn Commission</div>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">Apna referral link share karein aur team build karein:</p>
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <input type="text" class="input" id="inviteLinkInput" readonly value="https://pkr-earning-f15bd.web.app/?ref=PKR100" />
-          <button class="btn-solid-light" style="border:1px solid #d1d5db;" onclick="copyInviteLink()">Copy</button>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="https://whatsapp.com/channel/0029VbEAG0uIyPtJdtJwyC1a" target="_blank" class="btn-green" style="text-decoration:none;">WhatsApp Channel</a>
-          <a href="https://t.me/Helpcentre14" target="_blank" class="btn-sm" style="text-decoration:none; background:#0284c7; color:#fff; border:none;">Telegram @Helpcentre14</a>
+      <div class="balance-card">
+        <div class="bal-amount">Rs <span id="homeBalance">0.00</span></div>
+        <div class="bal-sub">Account Balance (Rs) • User: <strong id="homeUserName">User</strong></div>
+        <div class="stat-row">
+          <div class="stat-box"><h4 id="homeActiveOrders">0</h4><span>Active Orders</span></div>
+          <div class="stat-box"><h4>Rs <span id="homeTotalEarnings">0</span></h4><span>Total Earnings</span></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">📊 Commission Rate Table</div>
-        <table class="table-mini">
-          <thead>
-            <tr>
-              <th>Valid Members</th>
-              <th>Performance</th>
-              <th>Rate</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>1</td><td>0.00</td><td>0.72%</td></tr>
-            <tr><td>3</td><td>10,000.00</td><td>0.75%</td></tr>
-            <tr><td>8</td><td>100,000.00</td><td>0.80%</td></tr>
-            <tr><td>21</td><td>5,000,000.00</td><td>0.85%</td></tr>
-            <tr><td>55</td><td>10,000,000.00</td><td>0.90%</td></tr>
-            <tr><td>89</td><td>30,000,000.00</td><td>1.00%</td></tr>
-            <tr><td>144</td><td>70,000,000.00</td><td>1.20%</td></tr>
-            <tr><td>377+</td><td>150,000,000.00+</td><td>1.50%</td></tr>
-          </tbody>
-        </table>
-      </div>
-  </section> 
-     <!-- SUPPORT VIEW -->
-    <section class="page-view" id="view-support">
-      <div class="card">
-        <div class="card-title">🎧 Official Support Centre</div>
-        <div class="list-row">
-          <b>WhatsApp Official Channel:</b><br/>
-          <a href="https://whatsapp.com/channel/0029VbEAG0uIyPtJdtJwyC1a" target="_blank" style="color:var(--primary); font-weight:600;">
-            https://whatsapp.com/channel/0029VbEAG0uIyPtJdtJwyC1a
-          </a>
-        </div>
-        <div class="list-row">
-          <b>Telegram Official Help Centre:</b><br/>
-          <a href="https://t.me/Helpcentre14" target="_blank" style="color:#0284c7; font-weight:600;">
-            @Helpcentre14 (t.me/Helpcentre14)
-          </a>
-        </div>
-        <div class="list-row">
-          <b>Official Easypaisa Deposit Account:</b><br/>
-          Number: <b>03010901786</b> | Name: <b>Qutab shar</b>
-        </div>
-      </div>
+      <div class="section-title"><span class="dynamic-brand-name">W-G Corporation</span>&nbsp;VIP Plans</div>
+      <div id="plansListContainer"></div>
+    </div>
 
-      <div class="card">
-        <div class="card-title">❓ Quick FAQ</div>
-        <div class="list-row"><b>1. Bonus kaise milta hai?</b><br/>Rs 100 deposit par +20 bonus milta hai aur higher slabs par zyada bonus.</div>
-        <div class="list-row"><b>2. Withdrawal kab hota hai?</b><br/>Aapne jitna deposit kiya hai utni amount ki game khelne (1x wagering) ke baad withdrawal request bhej sakte hain.</div>
-        <div class="list-row"><b>3. Deposit screenshot zaroori hai?</b><br/>Optional hai—agar aap dena chahein to attach kar sakte hain, na bhi dein to koi masla nahi.</div>
+    <!-- TAB 2: ORDERS (ACTIVE PLANS) -->
+    <div id="tab-orders" class="tab-content hidden">
+      <div class="top-header" style="text-align:center; padding-bottom:18px;">
+        <h3 style="font-weight:800;">Orders (Active Plans)</h3>
       </div>
-    </section>
+      <div class="balance-card" style="margin-top:16px;">
+        <div class="stat-row" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-box"><h4>Rs <span id="ordTotalProfit">0</span></h4><span>Total Profit</span></div>
+          <div class="stat-box"><h4>Rs <span id="ordClaimable">0</span></h4><span>Daily Return</span></div>
+          <div class="stat-box"><h4 id="ordActiveCount">0</h4><span>Active Plans</span></div>
+        </div>
+      </div>
+      <div class="section-title">Running Plans & Details</div>
+      <div id="activePlansContainer">
+        <div class="card-box" style="text-align:center; color:var(--muted); font-size:13px;">No active VIP plans yet.</div>
+      </div>
+    </div>
 
-    <!-- PROFILE VIEW -->
-    <section class="page-view" id="view-profile">
-      <div class="card" id="profileGuestCard">
-        <div class="card-title">👤 Account Required</div>
-        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-          Balance, deposit, withdrawal aur play history dekhne ke liye Login ya Register karein.
-        </p>
+    <!-- TAB 3: TEAM & REFERRALS -->
+    <div id="tab-team" class="tab-content hidden">
+      <div class="top-header" style="text-align:center; padding-bottom:18px;">
+        <h3 style="font-weight:800;">Team & Referral Commission</h3>
+      </div>
+      <div class="balance-card" style="margin-top:16px;">
+        <div class="bal-amount">Rs <span id="teamEarnings">0.00</span></div>
+        <div class="bal-sub">Referral Earnings (Auto: L1 10% • L2 5% • L3 1%)</div>
+        <p style="font-size:12px; margin-bottom:10px;">All Team Members: <strong id="teamCount">0</strong> | Invite Code: <strong id="myInviteCode">---</strong></p>
         <div style="display:flex; gap:8px;">
-          <button class="btn-primary" onclick="openAuthModal('login')">Login</button>
-          <button class="btn-solid-light" style="width:100%; border:1px solid var(--primary);" onclick="openAuthModal('register')">Register</button>
+          <input type="text" id="inviteLinkBox" readonly style="flex:1; border:none; border-radius:10px; padding:10px; font-size:12px; color:#0f172a;">
+          <button class="btn btn-sm" style="background:#facc15; color:#000;" onclick="copyInviteLink()">Copy</button>
         </div>
       </div>
 
-      <div id="profileUserArea" style="display:none;">
-        <div class="card" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color:#fff;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:15px; font-weight:700;" id="profName">User</div>
-              <div style="font-size:11px; opacity:0.88;" id="profContact">-</div>
-            </div>
-            <button class="btn-solid-light" onclick="logoutUser()">Logout</button>
+      <div class="card-box">
+        <h4 style="color:var(--primary); font-weight:800;">Referral & All Team Members</h4>
+        <p style="font-size:11px; color:var(--muted);">ID, Name, Phone & Level of all referred members</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Level</th></tr></thead>
+            <tbody id="teamMembersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h4 style="color:var(--primary); font-weight:800;">Team Deposit Status Table</h4>
+        <p style="font-size:11px; color:var(--muted);">Approved deposit amount of your team</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Name</th><th>Phone</th><th>Deposit</th><th>Status</th></tr></thead>
+            <tbody id="teamDepositsTable"></tbody>
+          </table>
+        </div>
+      </div>
+            </div> 
+    <!-- TAB 4: TASK CENTER -->
+    <div id="tab-task" class="tab-content hidden">
+      <div class="top-header" style="text-align:center; padding-bottom:18px;">
+        <h3 style="font-weight:800;">Task Center</h3>
+      </div>
+      <div class="balance-card" style="margin-top:16px;">
+        <div class="bal-sub" style="margin-bottom:4px;">Cumulative Team Investment</div>
+        <div class="bal-amount">Rs <span id="taskTeamInvest">0</span></div>
+      </div>
+      <div id="tasksContainer"></div>
+    </div>
+
+    <!-- TAB 5: PROFILE (MINE) -->
+    <div id="tab-mine" class="tab-content hidden">
+      <div class="top-header" style="text-align:center; padding-bottom:30px;">
+        <img id="profileAvatar" src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=200" style="width:78px; height:78px; border-radius:50%; border:3px solid #fff; object-fit:cover; margin-bottom:8px;">
+        <h3 id="mineName" style="font-weight:800;">User Name</h3>
+        <p id="mineContact" style="font-size:12px; opacity:0.9;">03000000000</p>
+        <span style="background:rgba(0,0,0,0.25); padding:4px 12px; border-radius:12px; font-size:11px; font-weight:700; display:inline-block; margin-top:6px;">ID: <span id="mineId">000000</span></span>
+      </div>
+
+      <div class="quick-grid" style="grid-template-columns: 1fr 1fr; margin-top:-20px;">
+        <div style="text-align:center;"><h3 style="color:var(--primary);" id="mineBal">Rs 0.00</h3><span style="font-size:11px; color:var(--muted);">Account Balance</span></div>
+        <div style="text-align:center;"><h3 style="color:var(--primary);" id="mineEarn">Rs 0.00</h3><span style="font-size:11px; color:var(--muted);">Total Earnings</span></div>
+      </div>
+
+      <div class="quick-grid" style="grid-template-columns: repeat(3, 1fr); margin-top:0;">
+        <div class="q-item" onclick="openModal('depositModal')"><div class="q-icon" style="background:var(--primary); color:#fff;"><i class="fa-solid fa-wallet"></i></div>Recharge</div>
+        <div class="q-item" onclick="openModal('withdrawModal')"><div class="q-icon" style="background:var(--secondary); color:#fff;"><i class="fa-solid fa-money-bill-transfer"></i></div>Withdraw</div>
+        <div class="q-item" onclick="openModal('recordsModal')"><div class="q-icon" style="background:#eab308; color:#fff;"><i class="fa-solid fa-receipt"></i></div>Records</div>
+      </div>
+
+      <div class="card-box" style="padding:8px 16px;">
+        <div onclick="openModal('editProfileModal')" style="padding:14px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; cursor:pointer; font-weight:600; font-size:14px;">
+          <span><i class="fa-solid fa-user-pen" style="color:var(--primary); width:24px;"></i> Edit Profile (Photo, Age, Birthday, Bio)</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </div>
+        <div onclick="openModal('recordsModal')" style="padding:14px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; cursor:pointer; font-weight:600; font-size:14px;">
+          <span><i class="fa-solid fa-clock-rotate-left" style="color:#3b82f6; width:24px;"></i> Transactions Status</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </div>
+        <a id="mineSupportLink" href="https://t.me/Helpcentre14" target="_blank" style="text-decoration:none; color:inherit; padding:14px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; font-weight:600; font-size:14px;">
+          <span><i class="fa-solid fa-headset" style="color:#0ea5e9; width:24px;"></i> <span id="mineSupportLabel">Customer Support (@Helpcentre14)</span></span><i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </a>
+        <a id="mineChannelLink" href="https://whatsapp.com/channel/0029VbEdkCEAojYpbT79RR3f" target="_blank" style="text-decoration:none; color:inherit; padding:14px 0; display:flex; justify-content:space-between; font-weight:600; font-size:14px;">
+          <span><i class="fa-brands fa-whatsapp" style="color:#10b981; width:24px;"></i> Official WhatsApp Channel</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </a>
           </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
-            <div style="background:rgba(255,255,255,0.14); padding:10px; border-radius:10px;">
-              <div style="font-size:10px; opacity:0.85;">Available Balance</div>
-              <div style="font-size:17px; font-weight:800;">Rs <span id="profBalance">0.00</span></div>
-            </div>
-            <div style="background:rgba(255,255,255,0.14); padding:10px; border-radius:10px;">
-              <div style="font-size:10px; opacity:0.85;">Wagering Progress</div>
-              <div style="font-size:12px; font-weight:700; margin-top:3px;">
-                Played: Rs <span id="profWagered">0</span> / Req: Rs <span id="profWagerReq">0</span>
-              </div>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
-            <button class="btn-solid-light" onclick="openDepositModal()">💳 Deposit</button>
-            <button class="btn-outline-light" onclick="openWithdrawModal()">💸 Withdraw</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">🔐 Withdrawal Password</div>
-          <div style="display:flex; gap:8px;">
-            <input type="password" class="input" id="withdrawPassInput" placeholder="Set 4-6 digit withdrawal password" />
-            <button class="btn-green" onclick="saveWithdrawPassword()">Save</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">📜 My Deposit & Withdrawal Requests</div>
-          <div id="myTransactionsList"><p style="font-size:11px; color:var(--muted);">No records yet.</p></div>
+          <!-- PRIVATE ADMIN BUTTON (ONLY VISIBLE TO AUTHORIZED ADMIN) -->
+      <div id="adminPanelTrigger" class="card-box hidden" style="border:2px solid var(--primary); background:#f0f9ff; cursor:pointer;" onclick="openAdminPanel()">
+        <div style="display:flex; justify-content:space-between; align-items:center; color:var(--primary); font-weight:800;">
+          <span><i class="fa-solid fa-shield-halved"></i> Private Admin Panel</span>
+          <i class="fa-solid fa-chevron-right"></i>
         </div>
       </div>
 
-      <!-- Private Admin Panel Trigger -->
-      <div class="card">
-        <div class="card-title">🛡️ Admin Control Center</div>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">
-          Private Admin access sirf authorized email/phone aur password ke liye hai.
-        </p>
-        <button class="btn-primary" onclick="openAdminLoginModal()">Open Private Admin Panel</button>
-      </div>
-                </section> 
-       <!-- BOTTOM NAVIGATION -->
-    <nav class="bottom-nav">
-      <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
-        <span class="nav-icon">🏠</span>
-        <span>Home</span>
-      </div>
-      <div class="nav-item" id="nav-promo" onclick="switchTab('promo')">
-        <span class="nav-icon">🎁</span>
-        <span>Promo</span>
-      </div>
-      <div class="nav-item" id="nav-invite" onclick="switchTab('invite')">
-        <span class="nav-icon">👥</span>
-        <span>Invite</span>
-      </div>
-      <div class="nav-item" id="nav-support" onclick="switchTab('support')">
-        <span class="nav-icon">🎧</span>
-        <span>Support</span>
-      </div>
-      <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">
-        <span class="nav-icon">👤</span>
-        <span>Profile</span>
-      </div>
-    </nav>
-  </div>
-
-  <!-- AUTH MODAL -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
-      <div style="display:flex; gap:14px; border-bottom:1px solid #e5e7eb; padding-bottom:8px; margin-bottom:12px;">
-        <b id="tabAuthRegister" style="cursor:pointer;" onclick="switchAuthMode('register')">Register</b>
-        <b id="tabAuthLogin" style="cursor:pointer; color:#6b7280;" onclick="switchAuthMode('login')">Login</b>
-      </div>
-
-      <div id="registerForm">
-        <div class="input-group">
-          <label class="input-label">Full Name</label>
-          <input type="text" class="input" id="regName" placeholder="Enter your name" />
-        </div>
-        <div class="input-group">
-          <label class="input-label">Phone Number (+92) or Email</label>
-          <input type="text" class="input" id="regContact" placeholder="03XXXXXXXXX or email@example.com" />
-        </div>
-        <div class="input-group">
-          <label class="input-label">Password</label>
-          <input type="password" class="input" id="regPassword" placeholder="Create password" />
-        </div>
-        <div class="input-group">
-          <label class="input-label">Currency (Locked)</label>
-          <input type="text" class="input" value="PKR (Pakistani rupees)" readonly />
-        </div>
-        <div class="input-group">
-          <label class="input-label">Invite Code (Optional)</label>
-          <input type="text" class="input" id="regInvite" value="145949971" />
-        </div>
-        <button class="btn-primary" onclick="handleRegister()">Register Account</button>
-      </div>
-
-      <div id="loginForm" style="display:none;">
-        <div class="input-group">
-          <label class="input-label">Phone Number or Email</label>
-          <input type="text" class="input" id="loginContact" placeholder="Enter phone or email" />
-        </div>
-        <div class="input-group">
-          <label class="input-label">Password</label>
-          <input type="password" class="input" id="loginPassword" placeholder="Enter password" />
-        </div>
-        <button class="btn-primary" onclick="handleLogin()">Login</button>
+      <div style="padding:0 16px;">
+        <button class="btn btn-outline" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
       </div>
     </div>
-  </div>
 
-  <!-- DEPOSIT MODAL -->
-  <div class="modal-backdrop" id="depositModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('depositModal')">✕</button>
-      <div class="card-title">💳 Deposit (Easypaisa + Bonus)</div>
+    <!-- Floating Support Icon -->
+    <a id="floatingSupportBtn" href="https://t.me/Helpcentre14" target="_blank" class="float-support" title="Help Centre"><i class="fa-solid fa-headset"></i></a>
 
-      <div class="easypaisa-box">
-        <div><b>Method:</b> Easypaisa</div>
-        <div><b>Account Number:</b> <span style="font-size:14px; font-weight:800;">03010901786</span> <button class="btn-sm" onclick="copyText('03010901786')">Copy</button></div>
-        <div><b>Account Title:</b> Qutab shar</div>
-      </div>
-
-      <div class="preset-grid" id="depositPresets">
-        <div class="preset-btn selected" data-amt="100" data-bonus="20" onclick="pickPreset(this)">
-          <div class="preset-amt">100</div>
-          <div class="preset-bonus">+20.00</div>
-        </div>
-        <div class="preset-btn" data-amt="500" data-bonus="77" onclick="pickPreset(this)">
-          <div class="preset-amt">500</div>
-          <div class="preset-bonus">+77.00</div>
-        </div>
-        <div class="preset-btn" data-amt="1000" data-bonus="137" onclick="pickPreset(this)">
-          <div class="preset-amt">1,000</div>
-          <div class="preset-bonus">+137.00</div>
-        </div>
-        <div class="preset-btn" data-amt="5000" data-bonus="297" onclick="pickPreset(this)">
-          <div class="preset-amt">5,000</div>
-          <div class="preset-bonus">+297.00</div>
-        </div>
-      </div>
-
-      <div class="input-group">
-        <label class="input-label">Deposit Amount (PKR) — Minimum Rs 100</label>
-        <input type="number" class="input" id="depositAmountInput" value="100" min="100" oninput="updateBonusPreview()" />
-        <small id="bonusPreviewText" style="color:var(--accent-green); font-weight:700;">Bonus: +Rs 20.00 (Total Credit: Rs 120.00)</small>
-      </div>
-
-      <div class="input-group">
-        <label class="input-label">Your Easypaisa / Sender Number (11 digits)</label>
-        <input type="text" class="input" id="senderWalletInput" placeholder="03XXXXXXXXX" />
-      </div>
-
-      <div class="input-group">
-        <label class="input-label">Payment Screenshot (Optional — koi na bhi de to masla nahi)</label>
-        <input type="file" class="input" id="depositScreenshotInput" accept="image/*" onchange="previewScreenshot(event)" />
-        <img id="screenshotPreviewImg" style="display:none; width:100%; max-height:150px; object-fit:contain; margin-top:6px; border-radius:8px; border:1px solid #e5e7eb;" />
-      </div>
-
-      <button class="btn-primary" onclick="submitDepositRequest()">Submit Deposit Request</button>
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="nav-btn active" id="nav-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+      <div class="nav-btn" id="nav-orders" onclick="switchTab('orders')"><i class="fa-solid fa-box-open"></i><span>Orders</span></div>
+      <div class="nav-btn" id="nav-team" onclick="switchTab('team')"><i class="fa-solid fa-users"></i><span>Team</span></div>
+      <div class="nav-btn" id="nav-task" onclick="switchTab('task')"><i class="fa-solid fa-list-check"></i><span>Task</span></div>
+      <div class="nav-btn" id="nav-mine" onclick="switchTab('mine')"><i class="fa-solid fa-user"></i><span>Mine</span></div>
     </div>
   </div>
+</div>
+<!-- ==================== MODALS ==================== -->
 
-  <!-- WITHDRAW MODAL -->
-  <div class="modal-backdrop" id="withdrawModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('withdrawModal')">✕</button>
-      <div class="card-title">💸 Withdraw Balance</div>
-
-      <div style="background:#fffbeb; border:1px solid #fcd34d; padding:10px; border-radius:9px; font-size:11px; margin-bottom:10px;">
-        <b>1x Wagering Requirement:</b><br/>
-        Played: <b>Rs <span id="wdPlayedVal">0</span></b> / Required: <b>Rs <span id="wdReqVal">0</span></b>
-      </div>
-
-      <div class="input-group">
-        <label class="input-label">Receiving Method</label>
-        <select id="wdMethod">
-          <option value="Easypaisa">Easypaisa</option>
-          <option value="JazzCash">JazzCash</option>
-          <option value="Bank Transfer">Bank Transfer</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label class="input-label">Account Number / IBAN</label>
-        <input type="text" class="input" id="wdAccount" placeholder="03XXXXXXXXX" />
-      </div>
-      <div class="input-group">
-        <label class="input-label">Account Holder Name</label>
-        <input type="text" class="input" id="wdHolder" placeholder="Account title" />
-      </div>
-      <div class="input-group">
-        <label class="input-label">Withdrawal Amount (PKR)</label>
-        <input type="number" class="input" id="wdAmount" placeholder="Enter amount" />
-      </div>
-      <div class="input-group">
-        <label class="input-label">Withdrawal Password</label>
-        <input type="password" class="input" id="wdPassword" placeholder="Enter withdrawal password" />
-      </div>
-      <button class="btn-primary" onclick="submitWithdrawRequest()">Confirm Withdrawal</button>
-    </div>
+<!-- 1. Launch Announcement Modal -->
+<div id="launchModal" class="modal-overlay hidden">
+  <div class="modal-box" style="text-align:center;">
+    <button class="modal-close" onclick="closeModal('launchModal')">✕</button>
+    <div style="width:60px; height:60px; border-radius:50%; background:#e0f2fe; color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 12px;"><i class="fa-solid fa-bullhorn"></i></div>
+    <h3 style="color:var(--primary); font-weight:800; margin-bottom:6px;"><span class="dynamic-brand-name">W-G Corporation</span> Launched!</h3>
+    <p id="launchDateDisplay" style="font-size:12px; font-weight:700; color:#b45309; background:#fef3c7; padding:4px 10px; border-radius:8px; display:inline-block; margin-bottom:12px;"></p>
+    <p style="font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:16px;">Welcome to <strong class="dynamic-brand-name">W-G Corporation</strong>! Daily 24-hour automated profit cycle, instant Easypaisa & JazzCash withdrawals, and 3-level referral bonuses (10% • 5% • 1%). Join our official channel for daily updates.</p>
+    <a id="launchChannelBtn" href="https://whatsapp.com/channel/0029VbEdkCEAojYpbT79RR3f" target="_blank" class="btn" style="background:#16a34a; color:#fff; width:100%; text-decoration:none; margin-bottom:10px;"><i class="fa-brands fa-whatsapp"></i> Follow WhatsApp Channel</a>
+    <button class="btn btn-outline" onclick="closeModal('launchModal')">Continue to App</button>
   </div>
-   <!-- GAME PLAY MODAL -->
-  <div class="modal-backdrop" id="gameModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('gameModal')">✕</button>
-      <div class="card-title" id="playGameTitle">Game</div>
-      <p style="font-size:11px; color:var(--muted); margin-bottom:10px;" id="playGameInfo"></p>
+</div>
 
-      <div style="display:flex; justify-content:space-between; background:#f3f4f6; padding:9px 12px; border-radius:9px; font-size:12px; font-weight:700; margin-bottom:10px;">
-        <span>Balance: Rs <span id="gameModalBal">0.00</span></span>
-        <span id="gameModeBadge">LIVE</span>
-      </div>
-
-      <div class="input-group">
-        <label class="input-label">Bet / Stake Amount (PKR)</label>
-        <input type="number" class="input" id="gameBetAmount" value="50" min="10" />
-      </div>
-
-      <button class="btn-primary" onclick="playRound()">Play Round</button>
-      <div id="gameResultBox" style="margin-top:12px; font-size:12px; font-weight:700; text-align:center;"></div>
-    </div>
+<!-- 2. Plan Details Modal -->
+<div id="planDetailModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('planDetailModal')">✕</button>
+    <h3 id="pdTitle" style="font-weight:800; margin-bottom:10px;">Plan Details</h3>
+    <img id="pdImg" src="" style="width:100%; height:140px; object-fit:cover; border-radius:12px; margin-bottom:12px;">
+    <div id="pdBody" style="font-size:13px; line-height:1.7; color:var(--text);"></div>
   </div>
+</div>
 
-  <!-- ADMIN LOGIN MODAL -->
-  <div class="modal-backdrop" id="adminAuthModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('adminAuthModal')">✕</button>
-      <div class="card-title">🔐 Private Admin Login</div>
-      <div class="input-group">
-        <label class="input-label">Admin Email or Phone</label>
-        <input type="text" class="input" id="adminEmailOrPhone" placeholder="waqasjatt8856@gmail.com or 03192649784" />
-      </div>
-      <div class="input-group">
-        <label class="input-label">Admin Password</label>
-        <input type="password" class="input" id="adminPassInput" placeholder="Enter admin password" />
-      </div>
-      <button class="btn-primary" onclick="verifyAdminLogin()">Unlock Admin Panel</button>
+<!-- 3. Deposit Modal -->
+<div id="depositModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('depositModal')">✕</button>
+    <h3 style="color:var(--primary); font-weight:800; margin-bottom:12px;">Recharge / Deposit</h3>
+    <div style="background:#fef3c7; border:1px solid #f59e0b; padding:12px; border-radius:12px; margin-bottom:14px; font-size:13px;">
+      <p style="font-weight:800; color:#92400e;">Official Deposit Account:</p>
+      <p><strong>Method:</strong> Easypaisa / JazzCash</p>
+      <p><strong>Account Number:</strong> <span style="font-weight:800; color:#dc2626;">03010901786</span></p>
+      <p><strong>Account Title:</strong> <span style="font-weight:800;">Qutab Shar</span></p>
     </div>
+    <div class="input-group"><label>Select Payment Method</label><div class="input-box"><select id="depMethod"><option value="Easypaisa">Easypaisa</option><option value="JazzCash">JazzCash</option></select></div></div>
+    <div class="input-group"><label>Amount (Rs)</label><div class="input-box"><input type="number" id="depAmount" placeholder="Enter deposit amount"></div></div>
+    <div class="input-group"><label>Sender Account Number</label><div class="input-box"><input type="text" id="depSender" placeholder="Your Easypaisa/JazzCash number"></div></div>
+    <div class="input-group"><label>Transaction ID (TID)</label><div class="input-box"><input type="text" id="depTid" placeholder="Enter 11-digit TID"></div></div>
+    <button class="btn btn-primary" onclick="submitDeposit()">Submit Deposit Request</button>
   </div>
+</div>
 
-  <!-- ADMIN DASHBOARD MODAL -->
-  <div class="modal-backdrop" id="adminPanelModal">
-    <div class="modal-card" style="max-width:460px;">
-      <button class="modal-close" onclick="closeModal('adminPanelModal')">✕</button>
-      <div class="card-title">🛠️ Admin Control Panel</div>
+<!-- 4. Withdraw Modal -->
+<div id="withdrawModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('withdrawModal')">✕</button>
+    <h3 style="color:var(--primary); font-weight:800; margin-bottom:12px;">Withdraw Funds</h3>
+    <div class="input-group"><label>Select Method</label><div class="input-box"><select id="wdMethod"><option value="Easypaisa">Easypaisa</option><option value="JazzCash">JazzCash</option></select></div></div>
+    <div class="input-group"><label>Account Number</label><div class="input-box"><input type="text" id="wdAccount" placeholder="03XXXXXXXXX"></div></div>
+    <div class="input-group"><label>Account Holder Name</label><div class="input-box"><input type="text" id="wdHolder" placeholder="Enter full name"></div></div>
+    <div class="input-group"><label>Amount (Rs)</label><div class="input-box"><input type="number" id="wdAmount" placeholder="Enter amount"></div></div>
+    <button class="btn btn-primary" onclick="submitWithdraw()">Confirm Withdraw</button>
+  </div>
+</div>
 
-      <div style="display:flex; gap:6px; overflow-x:auto; margin-bottom:12px; padding-bottom:4px;">
-        <button class="btn-sm" onclick="switchAdminTab('admDeposits')">Deposits</button>
-        <button class="btn-sm" onclick="switchAdminTab('admWithdraws')">Withdrawals</button>
-        <button class="btn-sm" onclick="switchAdminTab('admGames')">Games (Win/Loss)</button>
-        <button class="btn-sm" onclick="switchAdminTab('admBanners')">Banners</button>
-        <button class="btn-sm" onclick="switchAdminTab('admUsers')">Users & Balance</button>
+<!-- 5. Edit Profile Modal -->
+<div id="editProfileModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('editProfileModal')">✕</button>
+    <h3 style="font-weight:800; margin-bottom:14px;">Edit Profile Details</h3>
+    <div class="input-group"><label>Profile Image URL</label><div class="input-box"><input type="text" id="profImgInput" placeholder="https://..."></div></div>
+    <div class="input-group"><label>Full Name</label><div class="input-box"><input type="text" id="profNameInput"></div></div>
+    <div class="input-group"><label>Age</label><div class="input-box"><input type="number" id="profAgeInput" placeholder="e.g. 22"></div></div>
+    <div class="input-group"><label>Birthday</label><div class="input-box"><input type="date" id="profDobInput"></div></div>
+    <div class="input-group"><label>Biography</label><div class="input-box"><textarea id="profBioInput" rows="2" placeholder="Write something about yourself..."></textarea></div></div>
+    <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+  </div>
+</div>
+<!-- 6. Transactions Records Modal -->
+<div id="recordsModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('recordsModal')">✕</button>
+    <h3 style="font-weight:800; margin-bottom:12px;">Transaction History</h3>
+    <div id="recordsList" style="font-size:12px;"></div>
+  </div>
+</div>
+
+<!-- 7. PRIVATE ADMIN PANEL MODAL -->
+<div id="adminModal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:460px;">
+    <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+    <h3 style="color:var(--primary); font-weight:800; margin-bottom:12px;"><i class="fa-solid fa-shield-halved"></i> <span class="dynamic-brand-name">W-G Corporation</span> Admin</h3>
+    
+    <div class="admin-tabs">
+      <button class="a-tab active" onclick="switchAdminTab('deposits', this)">Deposits</button>
+      <button class="a-tab" onclick="switchAdminTab('withdraws', this)">Withdraws</button>
+      <button class="a-tab" onclick="switchAdminTab('users', this)">Users & Passwords</button>
+      <button class="a-tab" onclick="switchAdminTab('plans', this)">Plans & Free VIP</button>
+      <button class="a-tab" onclick="switchAdminTab('theme', this)">Brand, Theme & Support</button>
+      <button class="a-tab" onclick="switchAdminTab('settings', this)">Banners, Ticker & Task</button>
+    </div>
+
+    <!-- Admin Sub-Tab 1: Deposits -->
+    <div id="adm-deposits" class="adm-pane"></div>
+
+    <!-- Admin Sub-Tab 2: Withdraws -->
+    <div id="adm-withdraws" class="adm-pane hidden"></div>
+
+    <!-- Admin Sub-Tab 3: Users & Balance Control -->
+    <div id="adm-users" class="adm-pane hidden"></div>
+
+    <!-- Admin Sub-Tab 4: Plans & Free VIP -->
+    <div id="adm-plans" class="adm-pane hidden">
+      <div class="admin-item" style="background:#f0f9ff;">
+        <h4 style="margin-bottom:8px;">🎁 Give Free VIP Plan to User</h4>
+        <div class="input-group"><div class="input-box"><input type="text" id="freeVipUserId" placeholder="User Phone or ID"></div></div>
+        <div class="input-group"><div class="input-box"><select id="freeVipPlanSelect"></select></div></div>
+        <button class="btn btn-sm" style="background:#16a34a; color:#fff; width:100%;" onclick="giveFreeVip()">Activate Free VIP</button>
       </div>
 
-      <!-- Deposits -->
-      <div id="admDeposits" class="adm-section">
-        <div class="card-title">💳 Pending & All Deposits</div>
-        <div id="adminDepositsList">Loading...</div>
+      <div class="admin-item">
+        <h4 style="margin-bottom:8px;">➕ Add New VIP Plan</h4>
+        <div class="input-group"><div class="input-box"><input type="text" id="newPlanName" placeholder="Plan Name (e.g. W-G VIP 5)"></div></div>
+        <div class="input-group"><div class="input-box"><input type="number" id="newPlanPrice" placeholder="Deposit Price (Rs)"></div></div>
+        <div class="input-group"><div class="input-box"><input type="number" id="newPlanProfit" placeholder="Daily Profit (Rs)"></div></div>
+        <div class="input-group"><div class="input-box"><input type="number" id="newPlanDays" placeholder="Cycle Days (e.g. 60)"></div></div>
+        <div class="input-group"><div class="input-box"><input type="text" id="newPlanImg" placeholder="Image URL (Office/Glasses/Solar)"></div></div>
+        <button class="btn btn-primary btn-sm" onclick="adminAddPlan()">Add Plan</button>
       </div>
+      <div id="adminPlansList"></div>
+    </div>
 
-      <!-- Withdrawals -->
-      <div id="admWithdraws" class="adm-section" style="display:none;">
-        <div class="card-title">💸 Pending & All Withdrawals</div>
-        <div id="adminWithdrawsList">Loading...</div>
+    <!-- Admin Sub-Tab 5: BRAND NAME, COLORS, LOGIN THEME & SUPPORT CONTROLS -->
+    <div id="adm-theme" class="adm-pane hidden">
+      <div class="admin-item">
+        <h4 style="margin-bottom:8px;">🏢 Website Brand Name & Logo</h4>
+        <div class="input-group"><label>Website Name</label><div class="input-box"><input type="text" id="admBrandName" placeholder="W-G Corporation"></div></div>
+        <div class="input-group"><label>Logo Short Text (3-4 letters)</label><div class="input-box"><input type="text" id="admBrandShort" placeholder="W-G"></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveBrandSettings()">Update Website Name</button>
       </div>
-
-      <!-- Games -->
-      <div id="admGames" class="adm-section" style="display:none;">
-        <div class="card-title">🎮 Games Control (Win / Loss / Add / Remove)</div>
-        <div style="background:#f9fafb; padding:10px; border-radius:9px; margin-bottom:10px;">
-          <b style="font-size:12px;">Add New Game</b>
-          <div class="input-group" style="margin-top:6px;">
-            <input type="text" class="input" id="newGameTitle" placeholder="Game Name (e.g. Color Trade)" />
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
-            <select id="newGameCat">
-              <option value="Hot">Hot</option>
-              <option value="Demo">Demo</option>
-              <option value="Mini Games">Mini Games</option>
-              <option value="Slot">Slot</option>
-              <option value="Poker">Poker</option>
-              <option value="Fishing">Fishing</option>
-              <option value="Live">Live</option>
-              <option value="Sports">Sports</option>
-            </select>
-            <select id="newGameMode">
-              <option value="win">Win Mode</option>
-              <option value="loss">Loss Mode</option>
-              <option value="balanced">50/50 Balanced</option>
-            </select>
-          </div>
-          <button class="btn-green" style="width:100%;" onclick="adminAddGame()">+ Add Game</button>
+      <div class="admin-item">
+        <h4 style="margin-bottom:8px;">🎨 Website Professional Colors & Login Theme</h4>
+        <div class="color-row"><span><strong>Main App Primary Color</strong></span><input type="color" id="admPrimaryColor" value="#0f4c81"></div>
+        <div class="color-row"><span><strong>Main App Secondary Color</strong></span><input type="color" id="admSecondaryColor" value="#1e88e5"></div>
+        <div class="color-row"><span><strong>Login / Register Primary Theme</strong></span><input type="color" id="admAuthPrimary" value="#0f4c81"></div>
+        <div class="color-row"><span><strong>Login / Register Secondary Theme</strong></span><input type="color" id="admAuthSecondary" value="#1e88e5"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="saveThemeColors()">Apply Live Colors</button>
+          <button class="btn btn-outline btn-sm" onclick="resetDefaultColors()">Reset Default</button>
         </div>
-        <div id="adminGamesList"></div>
       </div>
 
-      <!-- Banners -->
-      <div id="admBanners" class="adm-section" style="display:none;">
-        <div class="card-title">🖼️ Banner Manager</div>
-        <div class="input-group">
-          <label class="input-label">Banner Title</label>
-          <input type="text" class="input" id="newBannerTitle" placeholder="e.g. Mega Cashback 25%" />
-        </div>
-        <div class="input-group">
-          <label class="input-label">Banner Image URL (Optional)</label>
-          <input type="text" class="input" id="newBannerUrl" placeholder="https://..." />
-        </div>
-        <button class="btn-green" style="width:100%; margin-bottom:10px;" onclick="adminAddBanner()">+ Add Banner</button>
-        <div id="adminBannersList"></div>
-    </div>
-        <!-- Users -->
-      <div id="admUsers" class="adm-section" style="display:none;">
-        <div class="card-title">👥 Users, Direct Balance & Ban</div>
-        <div id="adminUsersList"></div>
+      <div class="admin-item">
+        <h4 style="margin-bottom:8px;">🎧 Customer Support & Channel Links</h4>
+        <div class="input-group"><label>Support Link (Telegram / WhatsApp URL)</label><div class="input-box"><input type="text" id="admSupportUrl" placeholder="https://t.me/Helpcentre14"></div></div>
+        <div class="input-group"><label>Support Display Title</label><div class="input-box"><input type="text" id="admSupportText" placeholder="Customer Support (@Helpcentre14)"></div></div>
+        <div class="input-group"><label>Official Channel URL</label><div class="input-box"><input type="text" id="admChannelUrl" placeholder="https://whatsapp.com/channel/..."></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveSupportLinks()">Save Support & Channel</button>
       </div>
     </div>
+
+    <!-- Admin Sub-Tab 6: Banners, Ticker & Task Link -->
+    <div id="adm-settings" class="adm-pane hidden">
+      <div class="admin-item">
+        <h4>📢 Home Live Withdrawal Ticker</h4>
+        <div class="input-group" style="margin-top:6px;"><div class="input-box"><input type="text" id="admTickerInput" placeholder="Enter scrolling ticker text"></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveTicker()">Update Ticker</button>
+      </div>
+
+      <div class="admin-item">
+        <h4>🔗 Custom Task Link & Reward</h4>
+        <div class="input-group" style="margin-top:6px;"><div class="input-box"><input type="text" id="admTaskTitle" placeholder="Task Title"></div></div>
+        <div class="input-group"><div class="input-box"><input type="text" id="admTaskLink" placeholder="WhatsApp / Channel URL"></div></div>
+        <div class="input-group"><div class="input-box"><input type="number" id="admTaskReward" placeholder="Reward Amount (Rs)"></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveCustomTask()">Save Task</button>
+      </div>
+
+      <div class="admin-item">
+        <h4>🖼️ Home Banners (4 Photos)</h4>
+        <div class="input-group"><div class="input-box"><input type="text" id="ban1" placeholder="Banner 1 Image URL"></div></div>
+        <div class="input-group"><div class="input-box"><input type="text" id="ban2" placeholder="Banner 2 Image URL"></div></div>
+        <div class="input-group"><div class="input-box"><input type="text" id="ban3" placeholder="Banner 3 Image URL"></div></div>
+        <div class="input-group"><div class="input-box"><input type="text" id="ban4" placeholder="Banner 4 Image URL"></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveBanners()">Save All Banners</button>
+      </div>
+    </div>
+
   </div>
+                                                                                     </div>
+      <!-- ==================== FIREBASE & REALTIME LOGIC ==================== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, addDoc, onSnapshot, query, where, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-  <div class="toast" id="toastBox"></div>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBpVzS-vuewSlgtf78ajf_aU-Mygg9UJiA",
+    authDomain: "pkr-earning-f15bd.firebaseapp.com",
+    projectId: "pkr-earning-f15bd",
+    storageBucket: "pkr-earning-f15bd.firebasestorage.app",
+    messagingSenderId: "1092045219657",
+    appId: "1:1092045219657:web:187ab8b4d5ed40f09e9c98",
+    measurementId: "G-98ZXWDD3RY"
+  };
 
-  <!-- FIREBASE REAL-TIME MODULE -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
-      onSnapshot, increment
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBpVzS-vuewSlgtf78ajf_aU-Mygg9UJiA",
-      authDomain: "pkr-earning-f15bd.firebaseapp.com",
-      projectId: "pkr-earning-f15bd",
-      storageBucket: "pkr-earning-f15bd.firebasestorage.app",
-      messagingSenderId: "1092045219657",
-      appId: "1:1092045219657:web:187ab8b4d5ed40f09e9c98",
-      measurementId: "G-98ZXWDD3RY"
-    };
+  // Authorized Admin Credentials (Strictly Private)
+  const ADMIN_EMAIL = "waqasjatt8846@gmail.com";
+  const ADMIN_PHONE = "03192649784";
+  const ADMIN_PASS  = "2649";
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+  let currentUser = null;
+  let allPlans = [];
 
-    const ADMIN_EMAIL = "waqasjatt8856@gmail.com";
-    const ADMIN_PHONE = "03192649784";
-    const ADMIN_PASS  = "2649";
+  const defaultPlans = [
+    { id: "vip1", name: "W-G Starter — Smart Eyewear", price: 600, dailyProfit: 40, days: 60, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400" },
+    { id: "vip2", name: "W-G Silver — Corporate Villa", price: 1500, dailyProfit: 110, days: 60, img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400" },
+    { id: "vip3", name: "W-G Gold — Executive Tower", price: 3500, dailyProfit: 280, days: 60, img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400" },
+    { id: "vip4", name: "W-G Platinum — Solar Grid", price: 7000, dailyProfit: 600, days: 60, img: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400" }
+  ];
 
-    const DEFAULT_GAMES = [
-      { id: "aviator", name: "Aviator", category: "Hot", mode: "balanced", bg: "linear-gradient(135deg,#7f1d1d,#111827)", tag: "SPRIBE" },
-      { id: "fortune-gems", name: "Fortune Gems 500", category: "Hot", mode: "balanced", bg: "linear-gradient(135deg,#b45309,#dc2626)", tag: "JILI" },
-      { id: "9wickets", name: "9wickets Sports", category: "Sports", mode: "balanced", bg: "linear-gradient(135deg,#065f46,#1f2937)", tag: "SPORTS" },
-      { id: "dragon-tiger", name: "Dragon Tiger", category: "Hot", mode: "balanced", bg: "linear-gradient(135deg,#1d4ed8,#0f172a)", tag: "WG" },
-      { id: "evolution", name: "Crazy Time / Roulette", category: "Live", mode: "balanced", bg: "linear-gradient(135deg,#6d28d9,#111827)", tag: "LIVE" },
-      { id: "mines", name: "Mines", category: "Mini Games", mode: "balanced", bg: "linear-gradient(135deg,#2563eb,#1e3a8a)", tag: "SPRIBE" },
-      { id: "andar-bahar", name: "7up 7down / Andar Bahar", category: "Poker", mode: "balanced", bg: "linear-gradient(135deg,#be185d,#4c0519)", tag: "JILI" },
-      { id: "crash", name: "Crash Rocket", category: "Mini Games", mode: "balanced", bg: "linear-gradient(135deg,#ea580c,#7c2d12)", tag: "WG" },
-      { id: "plinko", name: "Plinko", category: "Mini Games", mode: "balanced", bg: "linear-gradient(135deg,#0284c7,#172554)", tag: "WG" },
-      { id: "pg-slots", name: "Fortune Tiger PG Slots", category: "Slot", mode: "balanced", bg: "linear-gradient(135deg,#15803d,#052e16)", tag: "SLOTS" },
-      { id: "jili-fishing", name: "Jili Fishing", category: "Fishing", mode: "balanced", bg: "linear-gradient(135deg,#0369a1,#082f49)", tag: "FISHING" },
-      { id: "lucky-spin", name: "Lucky Spin Wheel", category: "Demo", mode: "win", bg: "linear-gradient(135deg,#7e22ce,#3b0764)", tag: "BONUS" }
-    ];
+  const defaultBanners = [
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800",
+    "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800",
+    "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800",
+    "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800"
+  ];
 
-    const DEFAULT_BANNERS = [
-      { id: "b1", title: "MONTHLY FIRST-TIME RECHARGE BONUS — UP TO 47,777 PKR", imageUrl: "" },
-      { id: "b2", title: "RS 100 DEPOSIT = +20 BONUS • EASYPAISA 03010901786 (QUTAB SHAR)", imageUrl: "" }
-    ];
+  // Set Launch Date & Time
+  const now = new Date();
+  document.getElementById("launchDateDisplay").innerText = `Official Launch: ${now.toLocaleDateString()} • ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
 
-    let state = {
-      currentUser: null,
-      users: [],
-      games: [...DEFAULT_GAMES],
-      banners: [...DEFAULT_BANNERS],
-      deposits: [],
-      withdrawals: [],
-      activeCategory: "Hot",
-      bannerIndex: 0,
-      selectedGame: null,
-      screenshotBase64: ""
-    };
-
-    window.showToast = (msg) => {
-      const el = document.getElementById("toastBox");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-    };
-
-    window.openModal = (id) => document.getElementById(id).classList.add("open");
-    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
-
-    window.copyText = (txt) => {
-      navigator.clipboard?.writeText(txt);
-      showToast("Copied: " + txt);
-    };
-
-    window.copyInviteLink = () => {
-      const val = document.getElementById("inviteLinkInput").value;
-      copyText(val);
-    };
-
-    window.switchTab = (tab) => {
-      document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      document.getElementById("view-" + tab)?.classList.add("active");
-      document.getElementById("nav-" + tab)?.classList.add("active");
-      renderUserUI();
-    };
-
-    window.selectCategory = (cat, el) => {
-      state.activeCategory = cat;
-      document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
-      el?.classList.add("active");
-      document.getElementById("gamesSectionTitle").textContent = "🎮 " + cat + " Games";
-      renderGames();
-    };
-
-    function renderBanners() {
-      const box = document.getElementById("bannerBox");
-      const dots = document.getElementById("bannerDots");
-      if (!state.banners.length) {
-        box.innerHTML = `<div class="banner-overlay-text"><h3>Welcome to PKR Hub</h3></div>`;
-        dots.innerHTML = "";
-        return;
-      }
-      if (state.bannerIndex >= state.banners.length) state.bannerIndex = 0;
-      const b = state.banners[state.bannerIndex];
-      if (b.imageUrl) {
-        box.innerHTML = `<img src="${b.imageUrl}" alt="Banner" onerror="this.style.display='none'" />`;
-      } else {
-        box.innerHTML = `<div class="banner-overlay-text"><div style="font-size:15px; font-weight:800;">${b.title}</div></div>`;
-      }
-
-      dots.innerHTML = state.banners.map((_, i) =>
-        `<div class="dot ${i === state.bannerIndex ? 'active' : ''}" onclick="setBanner(${i})"></div>`
-      ).join("");
+  // Listen to Global Branding, Theme & Support Settings (Even before login!)
+  onSnapshot(doc(db, "settings", "global"), async (snap) => {
+    if (!snap.exists()) {
+      await setDoc(doc(db, "settings", "global"), {
+        brandName: "W-G Corporation",
+        brandShort: "W-G",
+        primaryColor: "#0f4c81",
+        secondaryColor: "#1e88e5",
+        authPrimary: "#0f4c81",
+        authSecondary: "#1e88e5",
+        supportUrl: "https://t.me/Helpcentre14",
+        supportText: "Customer Support (@Helpcentre14)",
+        channelUrl: "https://whatsapp.com/channel/0029VbEdkCEAojYpbT79RR3f",
+        ticker: "Congratulations! Member 0319***784 withdrew Rs 2,500 • Member 0301***786 withdrew Rs 4,200!",
+        banners: defaultBanners,
+        taskTitle: "Join W-G Corporation Official WhatsApp Channel",
+        taskLink: "https://whatsapp.com/channel/0029VbEdkCEAojYpbT79RR3f",
+        taskReward: 30
+      });
+      return;
     }
+    applyGlobalSettings(snap.data());
+  });
 
-    window.setBanner = (idx) => {
-      state.bannerIndex = idx;
-      renderBanners();
+  function applyGlobalSettings(cfg) {
+    // 1. Apply Brand Name & Logo
+    const bName = cfg.brandName || "W-G Corporation";
+    document.getElementById("pageDocTitle").innerText = `${bName} — Official Earning & Investment`;
+    document.querySelectorAll(".dynamic-brand-name").forEach(el => el.innerText = bName);
+    document.getElementById("authLogoShort").innerText = cfg.brandShort || "W-G";
+
+    // 2. Apply Live CSS Theme Variables
+    const root = document.documentElement.style;
+    root.setProperty("--primary", cfg.primaryColor || "#0f4c81");
+    root.setProperty("--secondary", cfg.secondaryColor || "#1e88e5");
+    root.setProperty("--auth-primary", cfg.authPrimary || "#0f4c81");
+    root.setProperty("--auth-secondary", cfg.authSecondary || "#1e88e5");
+
+    // 3. Apply Support & Channel Links
+    const supUrl = cfg.supportUrl || "https://t.me/Helpcentre14";
+    const supTxt = cfg.supportText || "Customer Support (@Helpcentre14)";
+    const chUrl  = cfg.channelUrl || "https://whatsapp.com/channel/0029VbEdkCEAojYpbT79RR3f";
+    document.getElementById("floatingSupportBtn").href = supUrl;
+    document.getElementById("mineSupportLink").href = supUrl;
+    document.getElementById("mineSupportLabel").innerText = supTxt;
+    document.getElementById("mineChannelLink").href = chUrl;
+    document.getElementById("launchChannelBtn").href = chUrl;
+
+    // 4. Ticker, Banners & Tasks
+    document.getElementById("liveTickerText").innerText = cfg.ticker || "";
+    renderBanners(cfg.banners || defaultBanners, bName);
+    renderTasks(cfg);
+
+    // Pre-fill Admin Inputs if open
+    document.getElementById("admBrandName").value = bName;
+    document.getElementById("admBrandShort").value = cfg.brandShort || "W-G";
+    document.getElementById("admPrimaryColor").value = cfg.primaryColor || "#0f4c81";
+    document.getElementById("admSecondaryColor").value = cfg.secondaryColor || "#1e88e5";
+    document.getElementById("admAuthPrimary").value = cfg.authPrimary || "#0f4c81";
+    document.getElementById("admAuthSecondary").value = cfg.authSecondary || "#1e88e5";
+    document.getElementById("admSupportUrl").value = supUrl;
+    document.getElementById("admSupportText").value = supTxt;
+    document.getElementById("admChannelUrl").value = chUrl;
+    document.getElementById("admTickerInput").value = cfg.ticker || "";
+    document.getElementById("admTaskTitle").value = cfg.taskTitle || "";
+    document.getElementById("admTaskLink").value = cfg.taskLink || "";
+    document.getElementById("admTaskReward").value = cfg.taskReward || 30;
+  }
+
+  // Auth UI Switcher
+  window.toggleAuth = (mode) => {
+    document.getElementById("loginCard").classList.toggle("hidden", mode === "register");
+    document.getElementById("registerCard").classList.toggle("hidden", mode === "login");
+  };
+  // Register Function
+  window.handleRegister = async () => {
+    const name = document.getElementById("regName").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("regPass").value;
+    const pass2 = document.getElementById("regPassConfirm").value;
+    const captcha = document.getElementById("regCaptchaInput").value.trim();
+    const invite = document.getElementById("regInvite").value.trim();
+
+    if (!name || !phone || !pass) return alert("Please fill Name, Phone and Password!");
+    if (pass !== pass2) return alert("Passwords do not match!");
+    if (captcha !== "8935") return alert("Invalid verification code!");
+
+    const uid = "WG" + Math.floor(100000 + Math.random() * 900000);
+    const myCode = "WG" + Math.floor(1000 + Math.random() * 9000);
+
+    const userData = {
+      uid, name, phone, email, password: pass,
+      balance: 100,
+      totalEarnings: 100,
+      inviteCode: myCode,
+      referredBy: invite || "",
+      activePlans: [],
+      age: "", dob: "", bio: "",
+      avatar: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=200",
+      createdAt: Date.now()
     };
 
-    setInterval(() => {
-      if (state.banners.length > 1) {
-        state.bannerIndex = (state.bannerIndex + 1) % state.banners.length;
-        renderBanners();
-      }
-    }, 4500);
-
-    function renderGames() {
-      const grid = document.getElementById("gamesGrid");
-      const list = state.activeCategory === "Hot"
-        ? state.games.filter(g => g.enabled !== false)
-        : state.games.filter(g => g.enabled !== false && g.category === state.activeCategory);
-
-      const finalGames = list.length ? list : state.games.filter(g => g.enabled !== false);
-      grid.innerHTML = finalGames.map(g => `
-        <div class="game-card" style="background:${g.bg || 'linear-gradient(135deg,#7a0c1d,#1f2937)'}" onclick="openGame('${g.id}')">
-          <span class="game-tag">${g.tag || g.category}</span>
-          <div>
-            <div class="game-name">${g.name}</div>
-            <div class="game-sub">${g.category}</div>
-          </div>
-        </div>
-      `).join("");
-    } 
-      // Auth
-    window.openAuthModal = (mode = "register") => {
-      switchAuthMode(mode);
-      openModal("authModal");
-    };
-
-    window.switchAuthMode = (mode) => {
-      const isReg = mode === "register";
-      document.getElementById("registerForm").style.display = isReg ? "block" : "none";
-      document.getElementById("loginForm").style.display = isReg ? "none" : "block";
-      document.getElementById("tabAuthRegister").style.color = isReg ? "#111827" : "#6b7280";
-      document.getElementById("tabAuthLogin").style.color = isReg ? "#6b7280" : "#111827";
-    };
-
-    window.handleRegister = async () => {
-      const name = document.getElementById("regName").value.trim();
-      const contact = document.getElementById("regContact").value.trim().toLowerCase();
-      const password = document.getElementById("regPassword").value.trim();
-      const inviteCode = document.getElementById("regInvite").value.trim();
-
-      if (!name || !contact || !password) return showToast("Name, Phone/Email aur Password zaroori hai.");
-
-      const existing = state.users.find(u => u.contact === contact);
-      if (existing) return showToast("Yeh account pehle se mojood hai. Login karein.");
-
-      const userId = "usr_" + Date.now();
-      const newUser = {
-        id: userId,
-        name,
-        contact,
-        password,
-        inviteCode,
-        balance: 0,
-        wagered: 0,
-        wageringRequired: 0,
-        withdrawPassword: "",
-        banned: false,
-        createdAt: Date.now()
-      };
-
-      await setDoc(doc(db, "users", userId), newUser);
-      localStorage.setItem("pkr_active_uid", userId);
-      state.currentUser = newUser;
-      closeModal("authModal");
-      renderUserUI();
-      showToast("Account register ho gaya!");
-    };
-
-    window.handleLogin = () => {
-      const contact = document.getElementById("loginContact").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value.trim();
-
-      const found = state.users.find(u => u.contact === contact && u.password === password);
-      if (!found) return showToast("Galat contact ya password!");
-      if (found.banned) return showToast("Aapka account Admin ne ban kar diya hai.");
-
-      localStorage.setItem("pkr_active_uid", found.id);
-      state.currentUser = found;
-      closeModal("authModal");
-      renderUserUI();
-      showToast("Login kamyab!");
-    };
-
-    window.logoutUser = () => {
-      localStorage.removeItem("pkr_active_uid");
-      state.currentUser = null;
-      renderUserUI();
-      showToast("Logged out.");
-    };
-
-    function renderUserUI() {
-      const u = state.currentUser;
-      const guestBtns = document.getElementById("guestHeaderBtns");
-      const userBtns = document.getElementById("userHeaderBtns");
-      const profGuest = document.getElementById("profileGuestCard");
-      const profUser = document.getElementById("profileUserArea");
-
-      if (!u) {
-        guestBtns.style.display = "flex";
-        userBtns.style.display = "none";
-        profGuest.style.display = "block";
-        profUser.style.display = "none";
-        return;
-      }
-
-      guestBtns.style.display = "none";
-      userBtns.style.display = "flex";
-      profGuest.style.display = "none";
-      profUser.style.display = "block";
-
-      const bal = Number(u.balance || 0).toFixed(2);
-      document.getElementById("headerBalance").textContent = bal;
-      document.getElementById("profName").textContent = u.name;
-      document.getElementById("profContact").textContent = u.contact;
-      document.getElementById("profBalance").textContent = bal;
-      document.getElementById("profWagered").textContent = Number(u.wagered || 0).toFixed(0);
-      document.getElementById("profWagerReq").textContent = Number(u.wageringRequired || 0).toFixed(0);
-      document.getElementById("withdrawPassInput").value = u.withdrawPassword || "";
-
-      renderMyTransactions();
-    }
-
-    // Deposit
-    window.openDepositModal = () => {
-      if (!state.currentUser) return openAuthModal("login");
-      if (state.currentUser.banned) return showToast("Account banned.");
-      state.screenshotBase64 = "";
-      document.getElementById("depositScreenshotInput").value = "";
-      document.getElementById("screenshotPreviewImg").style.display = "none";
-      updateBonusPreview();
-      openModal("depositModal");
-    };
-
-    window.pickPreset = (el) => {
-      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("selected"));
-      el.classList.add("selected");
-      document.getElementById("depositAmountInput").value = el.dataset.amt;
-      updateBonusPreview();
-    };
-
-    function calculateBonus(amt) {
-      if (amt >= 5000) return 297;
-      if (amt >= 1000) return 137;
-      if (amt >= 500) return 77;
-      if (amt >= 100) return 20;
-      return 0;
-    }
-
-    window.updateBonusPreview = () => {
-      const amt = Number(document.getElementById("depositAmountInput").value || 0);
-      const bonus = calculateBonus(amt);
-      document.getElementById("bonusPreviewText").textContent =
-        `Bonus: +Rs ${bonus.toFixed(2)} (Total Credit: Rs ${(amt + bonus).toFixed(2)})`;
-    };
-
-    window.previewScreenshot = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) { state.screenshotBase64 = ""; return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.screenshotBase64 = reader.result;
-        const img = document.getElementById("screenshotPreviewImg");
-        img.src = reader.result;
-        img.style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    };
-
-    window.submitDepositRequest = async () => {
-      const u = state.currentUser;
-      if (!u) return openAuthModal("login");
-
-      const amount = Number(document.getElementById("depositAmountInput").value || 0);
-      const senderWallet = document.getElementById("senderWalletInput").value.trim();
-
-      if (amount < 100) return showToast("Minimum deposit Rs 100 hai.");
-      if (!senderWallet) return showToast("Apna Easypaisa/sender number likhein.");
-
-      const bonus = calculateBonus(amount);
-
-      await addDoc(collection(db, "deposits"), {
-        userId: u.id,
-        userName: u.name,
-        userContact: u.contact,
-        amount,
-        bonus,
-        totalCredit: amount + bonus,
-        method: "Easypaisa (03010901786 - Qutab shar)",
-        senderWallet,
-        screenshot: state.screenshotBase64 || "",
-        status: "pending",
-        createdAt: Date.now()
-      });
-
-      closeModal("depositModal");
-      showToast("Deposit request submit ho gayi! Admin approval ka intezar karein.");
-    };
-
-    // Withdrawal Password & 1x Wagering
-    window.saveWithdrawPassword = async () => {
-      const u = state.currentUser;
-      if (!u) return;
-      const wp = document.getElementById("withdrawPassInput").value.trim();
-      if (wp.length < 4) return showToast("Kam az kam 4 characters ka password rakhein.");
-
-      await updateDoc(doc(db, "users", u.id), { withdrawPassword: wp });
-      showToast("Withdrawal password save ho gaya!");
-    };
-
-    window.openWithdrawModal = () => {
-      const u = state.currentUser;
-      if (!u) return openAuthModal("login");
-      document.getElementById("wdPlayedVal").textContent = Number(u.wagered || 0).toFixed(0);
-      document.getElementById("wdReqVal").textContent = Number(u.wageringRequired || 0).toFixed(0);
-      openModal("withdrawModal");
-    };
-
-    window.submitWithdrawRequest = async () => {
-      const u = state.currentUser;
-      if (!u) return openAuthModal("login");
-      if (u.banned) return showToast("Account banned.");
-
-      const method = document.getElementById("wdMethod").value;
-      const account = document.getElementById("wdAccount").value.trim();
-      const holder = document.getElementById("wdHolder").value.trim();
-      const amount = Number(document.getElementById("wdAmount").value || 0);
-      const pass = document.getElementById("wdPassword").value.trim();
-
-      if (!account || !holder || amount <= 0) return showToast("Tamam withdrawal details bharein.");
-      if (!u.withdrawPassword || pass !== u.withdrawPassword) {
-        return showToast("Galat withdrawal password! Profile mein set/check karein.");
-    } 
-      const wagered = Number(u.wagered || 0);
-      const reqWager = Number(u.wageringRequired || 0);
-      if (wagered < reqWager) {
-        return showToast(`Pehle Rs ${reqWager} ki game khelein! Abhi Rs ${wagered} kheli hai.`);
-      }
-
-      if (amount > Number(u.balance || 0)) {
-        return showToast("Aapke account mein itna balance nahi hai.");
-      }
-
-      await updateDoc(doc(db, "users", u.id), {
-        balance: increment(-amount)
-      });
-
-      await addDoc(collection(db, "withdrawals"), {
-        userId: u.id,
-        userName: u.name,
-        userContact: u.contact,
-        method,
-        account,
-        holder,
-        amount,
-        status: "pending",
-        createdAt: Date.now()
-      });
-
-      closeModal("withdrawModal");
-      showToast("Withdrawal request submit ho gayi!");
-    };
-
-    // Game Play (Controlled strictly by Admin Win / Loss / Balanced mode)
-    window.openGame = (gameId) => {
-      const g = state.games.find(x => x.id === gameId);
-      if (!g) return;
-      state.selectedGame = g;
-
-      const bal = state.currentUser ? Number(state.currentUser.balance || 0).toFixed(2) : "0.00";
-      document.getElementById("playGameTitle").textContent = g.name;
-      document.getElementById("playGameInfo").textContent = `Category: ${g.category} • Har bet 1x wagering mein count hoti hai.`;
-      document.getElementById("gameModalBal").textContent = bal;
-      document.getElementById("gameModeBadge").textContent = state.currentUser ? "REAL WALLET" : "DEMO MODE";
-      document.getElementById("gameResultBox").textContent = "";
-      openModal("gameModal");
-    };
-
-    window.playRound = async () => {
-      const g = state.selectedGame;
-      if (!g) return;
-      const bet = Number(document.getElementById("gameBetAmount").value || 0);
-      if (bet < 10) return showToast("Minimum bet Rs 10 hai.");
-
-      const resBox = document.getElementById("gameResultBox");
-      let isWin = false;
-      if (g.mode === "win") isWin = true;
-      else if (g.mode === "loss") isWin = false;
-      else isWin = Math.random() < 0.5;
-
-      if (!state.currentUser) {
-        resBox.style.color = isWin ? "#16a34a" : "#dc2626";
-        resBox.textContent = isWin
-          ? `Demo Win! +Rs ${bet} (Login for real wallet)`
-          : `Demo Loss! -Rs ${bet} (Login for real wallet)`;
-        return;
-      }
-
-      if (state.currentUser.banned) return showToast("Account banned.");
-      if (Number(state.currentUser.balance || 0) < bet) return showToast("Insufficient balance! Pehle deposit karein.");
-
-      const delta = isWin ? bet : -bet;
-
-      await updateDoc(doc(db, "users", state.currentUser.id), {
-        balance: increment(delta),
-        wagered: increment(bet)
-      });
-
-      document.getElementById("gameModalBal").textContent =
-        (Number(state.currentUser.balance || 0) + delta).toFixed(2);
-
-      resBox.style.color = isWin ? "#16a34a" : "#dc2626";
-      resBox.textContent = isWin
-        ? `🎉 You Won +Rs ${bet}! (Wagering +Rs ${bet})`
-        : `❌ Round Lost -Rs ${bet}. (Wagering +Rs ${bet})`;
-    };
-
-    function renderMyTransactions() {
-      const u = state.currentUser;
-      if (!u) return;
-      const box = document.getElementById("myTransactionsList");
-
-      const myDeps = state.deposits.filter(d => d.userId === u.id).map(d => ({ ...d, kind: "Deposit" }));
-      const myWds = state.withdrawals.filter(w => w.userId === u.id).map(w => ({ ...w, kind: "Withdraw" }));
-      const all = [...myDeps, ...myWds].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-      if (!all.length) {
-        box.innerHTML = `<p style="font-size:11px; color:var(--muted);">No deposit or withdrawal records yet.</p>`;
-        return;
-      }
-
-      box.innerHTML = all.map(item => {
-        const stClass = item.status === "approved" ? "st-approved" : item.status === "rejected" ? "st-rejected" : "st-pending";
-        return `
-          <div class="list-row" style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <b>${item.kind}</b> — Rs ${Number(item.amount).toFixed(2)}
-              ${item.bonus ? `<span style="color:#16a34a;">(+${item.bonus} bonus)</span>` : ""}
-              <div style="font-size:10px; color:var(--muted);">${item.method || ""}</div>
-            </div>
-            <span class="badge-status ${stClass}">${item.status.toUpperCase()}</span>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // PRIVATE ADMIN PANEL
-    window.openAdminLoginModal = () => openModal("adminAuthModal");
-
-    window.verifyAdminLogin = () => {
-      const idVal = document.getElementById("adminEmailOrPhone").value.trim().toLowerCase();
-      const pwVal = document.getElementById("adminPassInput").value.trim();
-
-      const validId = idVal === ADMIN_EMAIL.toLowerCase() || idVal === ADMIN_PHONE.toLowerCase();
-      if (!validId || pwVal !== ADMIN_PASS) {
-        return showToast("Access Denied! Invalid Admin credentials.");
-      }
-
-      closeModal("adminAuthModal");
-      openModal("adminPanelModal");
-      switchAdminTab("admGames");
-      renderAdminPanel();
-    };
-
-    window.switchAdminTab = (tabId) => {
-      document.querySelectorAll(".adm-section").forEach(s => s.style.display = "none");
-      document.getElementById(tabId).style.display = "block";
-      renderAdminPanel();
-    };
-
-    function renderAdminPanel() {
-      // 1. Deposits
-      const depEl = document.getElementById("adminDepositsList");
-      if (!state.deposits.length) {
-        depEl.innerHTML = `<p style="font-size:11px; color:var(--muted);">No deposit requests.</p>`;
-      } else {
-        depEl.innerHTML = state.deposits.map(d => `
-          <div class="list-row">
-            <div><b>User:</b> ${d.userName} (${d.userContact})</div>
-            <div><b>Amount:</b> Rs ${d.amount} | <b>Bonus:</b> +Rs ${d.bonus} | <b>Total:</b> Rs ${d.totalCredit}</div>
-            <div><b>Sender:</b> ${d.senderWallet || "-"} | <span class="badge-status ${d.status === 'approved' ? 'st-approved' : d.status === 'rejected' ? 'st-rejected' : 'st-pending'}">${d.status}</span></div>
-            ${d.screenshot ? `<img src="${d.screenshot}" style="width:100%; max-height:140px; object-fit:contain; margin:6px 0; border-radius:8px; border:1px solid #e5e7eb;" />` : `<div style="font-size:10px; color:var(--muted);">No screenshot attached</div>`}
-            ${d.status === "pending" ? `
-              <div style="display:flex; gap:6px; margin-top:6px;">
-                <button class="btn-green" onclick="adminApproveDeposit('${d.id}')">Approve (+Credit & 1x Wager)</button>
-                <button class="btn-red" onclick="adminRejectDeposit('${d.id}')">Reject</button>
-              </div>
-            ` : ""}
-          </div>
-        `).join("");
-  } 
-     // 2. Withdrawals
-      const wdEl = document.getElementById("adminWithdrawsList");
-      if (!state.withdrawals.length) {
-        wdEl.innerHTML = `<p style="font-size:11px; color:var(--muted);">No withdrawal requests.</p>`;
-      } else {
-        wdEl.innerHTML = state.withdrawals.map(w => `
-          <div class="list-row">
-            <div><b>User:</b> ${w.userName} (${w.userContact})</div>
-            <div><b>Amount:</b> Rs ${w.amount} | <b>${w.method}:</b> ${w.account} (${w.holder})</div>
-            <div><b>Status:</b> <span class="badge-status ${w.status === 'approved' ? 'st-approved' : w.status === 'rejected' ? 'st-rejected' : 'st-pending'}">${w.status}</span></div>
-            ${w.status === "pending" ? `
-              <div style="display:flex; gap:6px; margin-top:6px;">
-                <button class="btn-green" onclick="adminApproveWithdraw('${w.id}')">Approve</button>
-                <button class="btn-red" onclick="adminRejectWithdraw('${w.id}')">Reject & Refund</button>
-              </div>
-            ` : ""}
-          </div>
-        `).join("");
-      }
-
-      // 3. Games with Explicit Win / Loss / 50-50 Buttons
-      const gmEl = document.getElementById("adminGamesList");
-      gmEl.innerHTML = state.games.map(g => {
-        const modeLabel = g.mode === "win" ? "WIN MODE" : g.mode === "loss" ? "LOSS MODE" : "50/50";
-        return `
-          <div class="list-row">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <b>${g.name}</b> <span style="font-size:10px; color:var(--muted);">(${g.category})</span>
-                <span class="badge-status ${g.mode === 'win' ? 'st-approved' : g.mode === 'loss' ? 'st-rejected' : 'st-pending'}">${modeLabel}</span>
-              </div>
-              <span style="font-size:10px; font-weight:700;">${g.enabled === false ? "OFF" : "ON"}</span>
-            </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
-              <button class="btn-green" onclick="adminSetGameWinLoss('${g.id}', 'win')">Win</button>
-              <button class="btn-red" onclick="adminSetGameWinLoss('${g.id}', 'loss')">Loss</button>
-              <button class="btn-amber" onclick="adminSetGameWinLoss('${g.id}', 'balanced')">50/50</button>
-              <button class="btn-sm" onclick="adminToggleGame('${g.id}')">${g.enabled === false ? "Enable" : "Disable"}</button>
-              <button class="btn-sm" style="color:var(--danger);" onclick="adminDeleteGame('${g.id}')">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      // 4. Banners
-      const bnEl = document.getElementById("adminBannersList");
-      bnEl.innerHTML = state.banners.map(b => `
-        <div class="list-row" style="display:flex; justify-content:space-between; align-items:center;">
-          <span>${b.title}</span>
-          <button class="btn-red" onclick="adminDeleteBanner('${b.id}')">Remove</button>
-        </div>
-      `).join("");
-
-      // 5. Users + Direct Balance Add/Cut + Ban/Unban
-      const usEl = document.getElementById("adminUsersList");
-      usEl.innerHTML = state.users.map(u => `
-        <div class="list-row">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <b>${u.name}</b> — ${u.contact}<br/>
-              <span style="font-size:10px;">Password: <b>${u.password}</b> | Bal: <b>Rs ${Number(u.balance || 0).toFixed(2)}</b></span>
-            </div>
-            <button class="${u.banned ? 'btn-green' : 'btn-red'}" onclick="adminToggleBan('${u.id}', ${!u.banned})">
-              ${u.banned ? "Unban" : "Ban"}
-            </button>
-          </div>
-          <div style="display:flex; gap:6px; margin-top:6px;">
-            <input type="number" class="input" id="balDelta_${u.id}" placeholder="Amount (e.g. 500)" style="padding:5px 8px; font-size:11px;" />
-            <button class="btn-green" onclick="adminAdjustBalance('${u.id}', 1)">+ Add Bal</button>
-            <button class="btn-red" onclick="adminAdjustBalance('${u.id}', -1)">- Cut Bal</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.adminSetGameWinLoss = async (id, mode) => {
-      const g = state.games.find(x => x.id === id);
-      if (!g) return;
-      await setDoc(doc(db, "games", id), { ...g, mode });
-      showToast(`${g.name} set to ${mode.toUpperCase()}!`);
-    };
-
-    window.adminAdjustBalance = async (userId, sign) => {
-      const inp = document.getElementById("balDelta_" + userId);
-      const val = Number(inp?.value || 0);
-      if (!val || val <= 0) return showToast("Valid amount likhein.");
-      await updateDoc(doc(db, "users", userId), {
-        balance: increment(sign * val)
-      });
-      inp.value = "";
-      showToast(sign > 0 ? `Rs ${val} balance add ho gaya!` : `Rs ${val} balance cut ho gaya!`);
-    };
-
-    window.adminApproveDeposit = async (depId) => {
-      const d = state.deposits.find(x => x.id === depId);
-      if (!d || d.status !== "pending") return;
-
-      await updateDoc(doc(db, "deposits", depId), { status: "approved" });
-      await updateDoc(doc(db, "users", d.userId), {
-        balance: increment(Number(d.totalCredit || d.amount)),
-        wageringRequired: increment(Number(d.amount))
-      });
-      showToast("Deposit approved & balance credited!");
-    }; 
-      window.adminRejectDeposit = async (depId) => {
-      await updateDoc(doc(db, "deposits", depId), { status: "rejected" });
-      showToast("Deposit rejected.");
-    };
-
-    window.adminApproveWithdraw = async (wdId) => {
-      await updateDoc(doc(db, "withdrawals", wdId), { status: "approved" });
-      showToast("Withdrawal approved!");
-    };
-
-    window.adminRejectWithdraw = async (wdId) => {
-      const w = state.withdrawals.find(x => x.id === wdId);
-      if (!w || w.status !== "pending") return;
-
-      await updateDoc(doc(db, "withdrawals", wdId), { status: "rejected" });
-      await updateDoc(doc(db, "users", w.userId), { balance: increment(Number(w.amount)) });
-      showToast("Withdrawal rejected & balance refunded.");
-    };
-
-    window.adminAddGame = async () => {
-      const name = document.getElementById("newGameTitle").value.trim();
-      const category = document.getElementById("newGameCat").value;
-      const mode = document.getElementById("newGameMode").value;
-      if (!name) return showToast("Game ka naam likhein.");
-
-      const id = "gm_" + Date.now();
-      await setDoc(doc(db, "games", id), {
-        id, name, category, mode, enabled: true, tag: category.toUpperCase(),
-        bg: "linear-gradient(135deg,#7a0c1d,#1e1b4b)"
-      });
-      document.getElementById("newGameTitle").value = "";
-      showToast("New game added!");
-    };
-
-    window.adminToggleGame = async (id) => {
-      const g = state.games.find(x => x.id === id);
-      if (!g) return;
-      const nextState = g.enabled === false ? true : false;
-      await setDoc(doc(db, "games", id), { ...g, enabled: nextState });
-      showToast("Game status updated.");
-    };
-
-    window.adminDeleteGame = async (id) => {
-      await deleteDoc(doc(db, "games", id)).catch(() => {});
-      state.games = state.games.filter(g => g.id !== id);
-      renderGames();
-      renderAdminPanel();
-      showToast("Game deleted.");
-    };
-
-    window.adminAddBanner = async () => {
-      const title = document.getElementById("newBannerTitle").value.trim();
-      const imageUrl = document.getElementById("newBannerUrl").value.trim();
-      if (!title && !imageUrl) return showToast("Banner title ya image URL dein.");
-
-      const id = "bn_" + Date.now();
-      await setDoc(doc(db, "banners", id), { id, title: title || "Special Offer", imageUrl });
-      document.getElementById("newBannerTitle").value = "";
-      document.getElementById("newBannerUrl").value = "";
-      showToast("Banner added!");
-    };
-
-    window.adminDeleteBanner = async (id) => {
-      await deleteDoc(doc(db, "banners", id)).catch(() => {});
-      state.banners = state.banners.filter(b => b.id !== id);
-      renderBanners();
-      renderAdminPanel();
-      showToast("Banner removed.");
-    };
-
-    window.adminToggleBan = async (userId, banned) => {
-      await updateDoc(doc(db, "users", userId), { banned });
-      showToast(banned ? "User banned." : "User unbanned.");
-    };
-
-    // Real-Time Firestore Listeners
-    onSnapshot(collection(db, "users"), (snap) => {
-      state.users = snap.docs.map(d => d.data());
-      const savedUid = localStorage.getItem("pkr_active_uid");
-      if (savedUid) {
-        const me = state.users.find(u => u.id === savedUid);
-        if (me) state.currentUser = me;
-      }
-      renderUserUI();
-      renderAdminPanel();
-    });
-
-    onSnapshot(collection(db, "deposits"), (snap) => {
-      state.deposits = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      renderUserUI();
-      renderAdminPanel();
-    });
-
-    onSnapshot(collection(db, "withdrawals"), (snap) => {
-      state.withdrawals = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      renderUserUI();
-      renderAdminPanel();
-    });
-
-    onSnapshot(collection(db, "games"), (snap) => {
-      if (!snap.empty) {
-        const dbGames = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const merged = [...DEFAULT_GAMES];
-        dbGames.forEach(dg => {
-          const idx = merged.findIndex(m => m.id === dg.id);
-          if (idx >= 0) merged[idx] = { ...merged[idx], ...dg };
-          else merged.push(dg);
+    await setDoc(doc(db, "users", uid), userData);
+    localStorage.setItem("wg_uid", uid);
+    startSession(userData);
+  };
+
+  // Login Function
+  window.handleLogin = async () => {
+    const idf = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+    const pass = document.getElementById("loginPassword").value;
+    if (!idf || !pass) return alert("Enter credentials!");
+
+    if ((idf === ADMIN_EMAIL || idf === ADMIN_PHONE) && pass === ADMIN_PASS) {
+      const adminRef = doc(db, "users", "ADMIN01");
+      const adminSnap = await getDoc(adminRef);
+      if (!adminSnap.exists()) {
+        await setDoc(adminRef, {
+          uid: "ADMIN01", name: "Waqas Nadeem", phone: ADMIN_PHONE, email: ADMIN_EMAIL,
+          password: ADMIN_PASS, balance: 1000, totalEarnings: 1000, inviteCode: "WGADMIN",
+          referredBy: "", activePlans: [], avatar: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=200"
         });
-        state.games = merged;
       }
-      renderGames();
-      renderAdminPanel();
+      localStorage.setItem("wg_uid", "ADMIN01");
+      const freshAdmin = (await getDoc(adminRef)).data();
+      startSession(freshAdmin);
+      return;
+    }
+
+    const usersSnap = await getDocs(collection(db, "users"));
+    let foundUser = null;
+    usersSnap.forEach(d => {
+      const u = d.data();
+      if ((u.phone === idf || (u.email && u.email.toLowerCase() === idf)) && u.password === pass) {
+        foundUser = u;
+      }
     });
 
-    onSnapshot(collection(db, "banners"), (snap) => {
-      if (!snap.empty) {
-        state.banners = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      }
-      renderBanners();
-      renderAdminPanel();
+    if (!foundUser) return alert("Invalid Phone/Email or Password!");
+    localStorage.setItem("wg_uid", foundUser.uid);
+    startSession(foundUser);
+  };
+
+  window.handleLogout = () => {
+    localStorage.removeItem("wg_uid");
+    location.reload();
+  };
+
+  function startSession(user) {
+    currentUser = user;
+    document.getElementById("authSection").classList.add("hidden");
+    document.getElementById("mainApp").classList.remove("hidden");
+    openModal("launchModal");
+
+    // STRICT PRIVATE ADMIN CHECK
+    const isAdmin = (user.email === ADMIN_EMAIL || user.phone === ADMIN_PHONE) && user.password === ADMIN_PASS;
+    document.getElementById("adminPanelTrigger").classList.toggle("hidden", !isAdmin);
+
+    onSnapshot(doc(db, "users", user.uid), (snap) => {
+      if (!snap.exists()) return;
+      currentUser = snap.data();
+      updateUserUI();
     });
 
-    renderBanners();
-    renderGames();
-    renderUserUI();
-  </script>
+    onSnapshot(collection(db, "plans"), async (snap) => {
+      if (snap.empty) {
+        for (const p of defaultPlans) await setDoc(doc(db, "plans", p.id), p);
+        return;
+      }
+      allPlans = [];
+      snap.forEach(d => allPlans.push({ id: d.id, ...d.data() }));
+      renderPlans();
+    });
+
+    loadTeamData();
+  }
+
+  function updateUserUI() {
+    const bal = Number(currentUser.balance || 0).toFixed(2);
+    const earn = Number(currentUser.totalEarnings || 0).toFixed(2);
+    const plans = currentUser.activePlans || [];
+
+    document.getElementById("homeBalance").innerText = bal;
+    document.getElementById("homeUserName").innerText = currentUser.name;
+    document.getElementById("homeActiveOrders").innerText = plans.length;
+    document.getElementById("homeTotalEarnings").innerText = earn;
+
+    document.getElementById("mineName").innerText = currentUser.name;
+    document.getElementById("mineContact").innerText = `${currentUser.phone} ${currentUser.email ? '• ' + currentUser.email : ''}`;
+    document.getElementById("mineId").innerText = currentUser.uid;
+    document.getElementById("mineBal").innerText = "Rs " + bal;
+    document.getElementById("mineEarn").innerText = "Rs " + earn;
+    if (currentUser.avatar) document.getElementById("profileAvatar").src = currentUser.avatar;
+
+    document.getElementById("profImgInput").value = currentUser.avatar || "";
+    document.getElementById("profNameInput").value = currentUser.name || "";
+    document.getElementById("profAgeInput").value = currentUser.age || "";
+    document.getElementById("profDobInput").value = currentUser.dob || "";
+    document.getElementById("profBioInput").value = currentUser.bio || "";
+
+    document.getElementById("ordActiveCount").innerText = plans.length;
+    let dailySum = 0;
+    const activeContainer = document.getElementById("activePlansContainer");
+    if (plans.length === 0) {
+      activeContainer.innerHTML = `<div class="card-box" style="text-align:center; color:var(--muted); font-size:13px;">No active VIP plans yet.</div>`;
+    } else {
+      activeContainer.innerHTML = "";
+      plans.forEach(p => {
+        dailySum += Number(p.dailyProfit || 0);
+        activeContainer.innerHTML += `
+          <div class="plan-card">
+            <div class="plan-header"><span class="plan-name">${p.name}</span><span class="cycle-badge" style="background:#dcfce7; color:#15803d;">Active • 24h Cycle</span></div>
+            <p class="plan-meta">Invested: Rs ${p.price} • Duration: ${p.days} Days</p>
+            <div class="profit-pills"><span class="p-pill">Rs ${p.dailyProfit} Daily Profit</span><span class="p-pill">Total: Rs ${p.dailyProfit * p.days}</span></div>
+          </div>`;
+      });
+    }
+    document.getElementById("ordClaimable").innerText = dailySum;
+    document.getElementById("ordTotalProfit").innerText = earn;
+  }
+
+  // Banner Slider
+  let slideIdx = 0;
+  function renderBanners(banners, brandName) {
+    const box = document.getElementById("bannerContainer");
+    const captions = [`${brandName} Headquarters`, "Smart Real Estate & Villa Assets", "Executive Optical & Tech Division", "Trusted 24h Automated Returns"];
+    box.innerHTML = banners.map((url, i) => `
+      <img src="${url}" class="banner-slide ${i === 0 ? 'active' : ''}">
+      <div class="banner-caption">${captions[i] || brandName}</div>
+    `).join("");
+  }
+  setInterval(() => {
+    const slides = document.querySelectorAll(".banner-slide");
+    if (slides.length > 0) {
+      slides.forEach(s => s.classList.remove("active"));
+      slideIdx = (slideIdx + 1) % slides.length;
+      slides[slideIdx].classList.add("active");
+    }
+  }, 3500);
+
+  // Render VIP Plans
+  function renderPlans() {
+    const container = document.getElementById("plansListContainer");
+    container.innerHTML = "";
+    allPlans.forEach(p => {
+      const totalRev = p.dailyProfit * p.days;
+      container.innerHTML += `
+        <div class="plan-card">
+          <div class="plan-top">
+            <img src="${p.img}" class="plan-img" alt="Plan">
+            <div class="plan-info">
+              <div class="plan-header">
+                <span class="plan-name">${p.name}</span>
+                <span class="cycle-badge">24h Cycle</span>
+              </div>
+              <div class="plan-meta">${p.days} Days • Investment cycle</div>
+              <div class="profit-pills">
+                <span class="p-pill">Rs ${p.dailyProfit} Daily</span>
+                <span class="p-pill">Rs ${totalRev} Total</span>
+              </div>
+            </div>
+          </div>
+          <div class="plan-actions">
+            <button class="btn btn-outline btn-sm" onclick="showPlanDetail('${p.id}')">Plan Details</button>
+            <button class="btn btn-primary btn-sm" onclick="buyPlan('${p.id}')">Buy Plan (Rs ${p.price})</button>
+          </div>
+        </div>`;
+    });
+  }
+
+  window.showPlanDetail = (id) => {
+    const p = allPlans.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("pdTitle").innerText = p.name;
+    document.getElementById("pdImg").src = p.img;
+    document.getElementById("pdBody").innerHTML = `
+      <p><strong>Package Price:</strong> Rs ${p.price}</p>
+      <p><strong>Daily Profit:</strong> Rs ${p.dailyProfit} (Auto-credited every 24h)</p>
+      <p><strong>Validity Period:</strong> ${p.days} Days</p>
+      <p><strong>Total Return:</strong> Rs ${p.dailyProfit * p.days}</p>
+      <p style="margin-top:8px; color:var(--muted);">Backed by corporate assets. Principal & daily returns are withdrawable anytime via Easypaisa & JazzCash.</p>
+    `;
+    openModal("planDetailModal");
+  };
+
+  window.buyPlan = async (id) => {
+    const p = allPlans.find(x => x.id === id);
+    if (!p) return;
+    if (currentUser.balance < p.price) return alert("Insufficient balance! Please Recharge first.");
+    if (!confirm(`Confirm purchase of ${p.name} for Rs ${p.price}?`)) return;
+
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      balance: increment(-p.price),
+      activePlans: arrayUnion({ ...p, purchasedAt: Date.now() })
+    });
+    alert("Plan Activated Successfully! Check the Orders tab.");
+    switchTab("orders");
+  }; 
+  window.submitDeposit = async () => {
+    const method = document.getElementById("depMethod").value;
+    const amount = Number(document.getElementById("depAmount").value);
+    const sender = document.getElementById("depSender").value.trim();
+    const tid = document.getElementById("depTid").value.trim();
+    if (!amount || !sender || !tid) return alert("Please fill all fields!");
+
+    await addDoc(collection(db, "deposits"), {
+      uid: currentUser.uid, userName: currentUser.name, userPhone: currentUser.phone,
+      method, amount, sender, tid, status: "pending", createdAt: Date.now()
+    });
+    closeModal("depositModal");
+    alert("Deposit submitted! Balance will be added immediately once approved.");
+  };
+
+  window.submitWithdraw = async () => {
+    const method = document.getElementById("wdMethod").value;
+    const account = document.getElementById("wdAccount").value.trim();
+    const holder = document.getElementById("wdHolder").value.trim();
+    const amount = Number(document.getElementById("wdAmount").value);
+    if (!account || !holder || !amount) return alert("Please fill all fields!");
+    if (amount > currentUser.balance) return alert("Insufficient balance!");
+
+    await updateDoc(doc(db, "users", currentUser.uid), { balance: increment(-amount) });
+    await addDoc(collection(db, "withdraws"), {
+      uid: currentUser.uid, userName: currentUser.name, userPhone: currentUser.phone,
+      method, account, holder, amount, status: "pending", createdAt: Date.now()
+    });
+    closeModal("withdrawModal");
+    alert("Withdrawal request submitted!");
+  };
+
+  window.saveProfile = async () => {
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      avatar: document.getElementById("profImgInput").value.trim(),
+      name: document.getElementById("profNameInput").value.trim(),
+      age: document.getElementById("profAgeInput").value.trim(),
+      dob: document.getElementById("profDobInput").value,
+      bio: document.getElementById("profBioInput").value.trim()
+    });
+    closeModal("editProfileModal");
+    alert("Profile Updated!");
+  };
+
+  async function loadTeamData() {
+    document.getElementById("myInviteCode").innerText = currentUser.inviteCode;
+    document.getElementById("inviteLinkBox").value = `${window.location.origin}${window.location.pathname}?ref=${currentUser.inviteCode}`;
+
+    const usersSnap = await getDocs(collection(db, "users"));
+    const depositsSnap = await getDocs(collection(db, "deposits"));
+    
+    const membersTbody = document.getElementById("teamMembersTable");
+    const depTbody = document.getElementById("teamDepositsTable");
+    membersTbody.innerHTML = ""; depTbody.innerHTML = "";
+    let count = 0, totalTeamInv = 0;
+
+    usersSnap.forEach(d => {
+      const u = d.data();
+      if (u.referredBy === currentUser.inviteCode) {
+        count++;
+        membersTbody.innerHTML += `<tr><td>${u.uid}</td><td>${u.name}</td><td>${u.phone}</td><td class="status-approved">Level 1 (10%)</td></tr>`;
+        
+        let userDep = 0;
+        depositsSnap.forEach(dep => {
+          const dp = dep.data();
+          if (dp.uid === u.uid && dp.status === "approved") userDep += Number(dp.amount);
+        });
+        totalTeamInv += userDep;
+        depTbody.innerHTML += `<tr><td>${u.name}</td><td>${u.phone}</td><td>Rs ${userDep}</td><td class="${userDep > 0 ? 'status-approved' : 'status-pending'}">${userDep > 0 ? 'Approved' : 'No Deposit'}</td></tr>`;
+      }
+    });
+    document.getElementById("teamCount").innerText = count;
+    document.getElementById("taskTeamInvest").innerText = totalTeamInv;
+  }
+
+  window.copyInviteLink = () => {
+    const box = document.getElementById("inviteLinkBox");
+    box.select();
+    navigator.clipboard.writeText(box.value);
+    alert("Invite link copied!");
+  };
+
+  function renderTasks(cfg) {
+    document.getElementById("tasksContainer").innerHTML = `
+      <div class="card-box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span class="cycle-badge" style="background:#e0f2fe; color:var(--primary);">Reward: Rs ${cfg.taskReward}</span>
+          <span style="font-size:12px; color:#10b981; font-weight:700;">Available</span>
+        </div>
+        <h4 style="margin-bottom:6px;">${cfg.taskTitle}</h4>
+        <p style="font-size:12px; color:var(--muted); word-break:break-all; margin-bottom:12px;">${cfg.taskLink}</p>
+        <div style="display:flex; gap:10px;">
+          <a href="${cfg.taskLink}" target="_blank" class="btn btn-sm" style="background:#16a34a; color:#fff; text-decoration:none; flex:1;">Open Link</a>
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="claimTask(${cfg.taskReward})">Claim Rs ${cfg.taskReward}</button>
+        </div>
+      </div>`;
+  }
+
+  window.claimTask = async (reward) => {
+    if (currentUser.taskClaimed) return alert("You have already claimed this task reward!");
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      balance: increment(Number(reward)),
+      totalEarnings: increment(Number(reward)),
+      taskClaimed: true
+    });
+    alert(`Rs ${reward} added to your balance!`);
+  };
+
+  window.dailyCheckIn = async () => {
+    const today = new Date().toDateString();
+    if (currentUser.lastCheckIn === today) return alert("Already checked in today!");
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      balance: increment(15), totalEarnings: increment(15), lastCheckIn: today
+    });
+    alert("Daily Check-in Bonus Rs 15 added!");
+  }; 
+  // ==================== PRIVATE ADMIN PANEL FUNCTIONS ====================
+  window.openAdminPanel = () => {
+    if (!currentUser || (currentUser.email !== ADMIN_EMAIL && currentUser.phone !== ADMIN_PHONE)) return;
+    openModal("adminModal");
+    loadAdminData();
+  };
+
+  window.switchAdminTab = (tab, btn) => {
+    document.querySelectorAll(".a-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".adm-pane").forEach(p => p.classList.add("hidden"));
+    document.getElementById("adm-" + tab).classList.remove("hidden");
+  };
+
+  function loadAdminData() {
+    onSnapshot(collection(db, "deposits"), (snap) => {
+      const box = document.getElementById("adm-deposits");
+      box.innerHTML = "";
+      snap.forEach(d => {
+        const dp = d.data();
+        box.innerHTML += `
+          <div class="admin-item">
+            <div style="display:flex; justify-content:space-between;"><strong>${dp.userName} (${dp.userPhone})</strong><span class="status-${dp.status}">${dp.status}</span></div>
+            <p>Amount: <strong>Rs ${dp.amount}</strong> • Method: ${dp.method}</p>
+            <p>TID: <strong>${dp.tid}</strong> • From: ${dp.sender}</p>
+            ${dp.status === "pending" ? `
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <button class="btn btn-sm" style="background:#16a34a; color:#fff; flex:1;" onclick="processDeposit('${d.id}', '${dp.uid}', ${dp.amount}, 'approved')">Approve</button>
+                <button class="btn btn-sm" style="background:#dc2626; color:#fff; flex:1;" onclick="processDeposit('${d.id}', '${dp.uid}', ${dp.amount}, 'rejected')">Reject</button>
+              </div>` : ''}
+          </div>`;
+      });
+    });
+
+    onSnapshot(collection(db, "withdraws"), (snap) => {
+      const box = document.getElementById("adm-withdraws");
+      box.innerHTML = "";
+      snap.forEach(d => {
+        const wd = d.data();
+        box.innerHTML += `
+          <div class="admin-item">
+            <div style="display:flex; justify-content:space-between;"><strong>${wd.userName} (${wd.userPhone})</strong><span class="status-${wd.status}">${wd.status}</span></div>
+            <p>Amount: <strong>Rs ${wd.amount}</strong> • ${wd.method}: ${wd.account} (${wd.holder})</p>
+            ${wd.status === "pending" ? `
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <button class="btn btn-sm" style="background:#16a34a; color:#fff; flex:1;" onclick="processWithdraw('${d.id}', '${wd.uid}', ${wd.amount}, 'approved')">Approve</button>
+                <button class="btn btn-sm" style="background:#dc2626; color:#fff; flex:1;" onclick="processWithdraw('${d.id}', '${wd.uid}', ${wd.amount}, 'rejected')">Reject & Refund</button>
+              </div>` : ''}
+          </div>`;
+      });
+    });
+
+    onSnapshot(collection(db, "users"), (snap) => {
+      const box = document.getElementById("adm-users");
+      box.innerHTML = "";
+      snap.forEach(d => {
+        const u = d.data();
+        box.innerHTML += `
+          <div class="admin-item">
+            <p><strong>Name:</strong> ${u.name} (ID: ${u.uid})</p>
+            <p><strong>Phone/Email:</strong> ${u.phone} / ${u.email || '-'}</p>
+            <p><strong>Password:</strong> <span style="color:#dc2626; font-weight:800;">${u.password}</span></p>
+            <p><strong>Current Balance:</strong> Rs ${u.balance}</p>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="number" id="adj_${u.uid}" placeholder="Amount" style="width:100px; padding:6px; border:1px solid #ccc; border-radius:6px;">
+              <button class="btn btn-sm" style="background:#16a34a; color:#fff;" onclick="adjustUserBal('${u.uid}', 1)">+ Add</button>
+              <button class="btn btn-sm" style="background:#dc2626; color:#fff;" onclick="adjustUserBal('${u.uid}', -1)">- Deduct</button>
+            </div>
+          </div>`;
+      });
+    });
+
+    const sel = document.getElementById("freeVipPlanSelect");
+    const plist = document.getElementById("adminPlansList");
+    sel.innerHTML = ""; plist.innerHTML = "";
+    allPlans.forEach(p => {
+      sel.innerHTML += `<option value="${p.id}">${p.name} (Rs ${p.price})</option>`;
+      plist.innerHTML += `
+        <div class="admin-item" style="display:flex; justify-content:space-between; align-items:center;">
+          <div><strong>${p.name}</strong><br>Price: Rs ${p.price} | Daily: Rs ${p.dailyProfit}</div>
+          <button class="btn btn-sm" style="background:#dc2626; color:#fff;" onclick="deletePlan('${p.id}')">Remove</button>
+        </div>`;
+    });
+  }
+
+  window.processDeposit = async (depId, uid, amount, status) => {
+    await updateDoc(doc(db, "deposits", depId), { status });
+    if (status === "approved") await updateDoc(doc(db, "users", uid), { balance: increment(Number(amount)) });
+    alert("Deposit " + status);
+  };
+
+  window.processWithdraw = async (wdId, uid, amount, status) => {
+    await updateDoc(doc(db, "withdraws", wdId), { status });
+    if (status === "rejected") await updateDoc(doc(db, "users", uid), { balance: increment(Number(amount)) });
+    alert("Withdraw " + status);
+  };
+
+  window.adjustUserBal = async (uid, sign) => {
+    const val = Number(document.getElementById("adj_" + uid).value);
+    if (!val) return alert("Enter amount!");
+    await updateDoc(doc(db, "users", uid), { balance: increment(val * sign) });
+    alert("User balance updated instantly!");
+  };
+
+  window.giveFreeVip = async () => {
+    const target = document.getElementById("freeVipUserId").value.trim();
+    const planId = document.getElementById("freeVipPlanSelect").value;
+    const plan = allPlans.find(p => p.id === planId);
+    if (!target || !plan) return alert("Enter User Phone/ID!");
+
+    const usersSnap = await getDocs(collection(db, "users"));
+    let targetUid = null;
+    usersSnap.forEach(d => {
+      const u = d.data();
+      if (u.uid === target || u.phone === target) targetUid = u.uid;
+    });
+    if (!targetUid) return alert("User not found!");
+
+    await updateDoc(doc(db, "users", targetUid), {
+      activePlans: arrayUnion({ ...plan, purchasedAt: Date.now(), isFree: true })
+    });
+    alert("Free VIP Plan Activated for User!");
+  };
+
+  window.adminAddPlan = async () => {
+    const name = document.getElementById("newPlanName").value.trim();
+    const price = Number(document.getElementById("newPlanPrice").value);
+    const dailyProfit = Number(document.getElementById("newPlanProfit").value);
+    const days = Number(document.getElementById("newPlanDays").value) || 60;
+    const img = document.getElementById("newPlanImg").value.trim() || "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400";
+    if (!name || !price || !dailyProfit) return alert("Fill plan details!");
+
+    await addDoc(collection(db, "plans"), { name, price, dailyProfit, days, img });
+    alert("New VIP Plan Added!");
+  };
+
+  window.deletePlan = async (id) => {
+    if (confirm("Delete this plan?")) await deleteDoc(doc(db, "plans", id));
+  };
+
+  // Save Brand Name, Colors & Support Links (Live Update for All Users)
+  window.saveBrandSettings = async () => {
+    const brandName = document.getElementById("admBrandName").value.trim();
+    const brandShort = document.getElementById("admBrandShort").value.trim();
+    if (!brandName) return alert("Enter website name!");
+    await updateDoc(doc(db, "settings", "global"), { brandName, brandShort: brandShort || "W-G" });
+    alert("Website Name Updated Live!");
+  }; 
+  window.saveThemeColors = async () => {
+    await updateDoc(doc(db, "settings", "global"), {
+      primaryColor: document.getElementById("admPrimaryColor").value,
+      secondaryColor: document.getElementById("admSecondaryColor").value,
+      authPrimary: document.getElementById("admAuthPrimary").value,
+      authSecondary: document.getElementById("admAuthSecondary").value
+    });
+    alert("Website Colors & Login Theme Updated Live!");
+  };
+
+  window.resetDefaultColors = async () => {
+    await updateDoc(doc(db, "settings", "global"), {
+      primaryColor: "#0f4c81", secondaryColor: "#1e88e5",
+      authPrimary: "#0f4c81", authSecondary: "#1e88e5"
+    });
+    alert("Default Corporate Blue Theme Restored!");
+  };
+
+  window.saveSupportLinks = async () => {
+    await updateDoc(doc(db, "settings", "global"), {
+      supportUrl: document.getElementById("admSupportUrl").value.trim(),
+      supportText: document.getElementById("admSupportText").value.trim(),
+      channelUrl: document.getElementById("admChannelUrl").value.trim()
+    });
+    alert("Customer Support & Channel Links Updated Live!");
+  };
+
+  window.saveTicker = async () => {
+    const ticker = document.getElementById("admTickerInput").value.trim();
+    if (ticker) await updateDoc(doc(db, "settings", "global"), { ticker });
+    alert("Live Ticker Updated!");
+  };
+
+  window.saveCustomTask = async () => {
+    await updateDoc(doc(db, "settings", "global"), {
+      taskTitle: document.getElementById("admTaskTitle").value.trim(),
+      taskLink: document.getElementById("admTaskLink").value.trim(),
+      taskReward: Number(document.getElementById("admTaskReward").value)
+    });
+    alert("Task Updated!");
+  };
+
+  window.saveBanners = async () => {
+    const banners = [
+      document.getElementById("ban1").value.trim() || defaultBanners[0],
+      document.getElementById("ban2").value.trim() || defaultBanners[1],
+      document.getElementById("ban3").value.trim() || defaultBanners[2],
+      document.getElementById("ban4").value.trim() || defaultBanners[3]
+    ];
+    await updateDoc(doc(db, "settings", "global"), { banners });
+    alert("Banners Updated!");
+  };
+
+  window.switchTab = (tab) => {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById("tab-" + tab).classList.remove("hidden");
+    document.getElementById("nav-" + tab).classList.add("active");
+  };
+
+  window.openModal = async (id) => {
+    document.getElementById(id).classList.remove("hidden");
+    if (id === "recordsModal" && currentUser) {
+      const box = document.getElementById("recordsList");
+      box.innerHTML = "Loading...";
+      const dSnap = await getDocs(query(collection(db, "deposits"), where("uid", "==", currentUser.uid)));
+      const wSnap = await getDocs(query(collection(db, "withdraws"), where("uid", "==", currentUser.uid)));
+      let html = "";
+      dSnap.forEach(d => { const x = d.data(); html += `<div class="admin-item"><strong>Deposit: Rs ${x.amount}</strong> (${x.method}) — <span class="status-${x.status}">${x.status}</span></div>`; });
+      wSnap.forEach(w => { const x = w.data(); html += `<div class="admin-item"><strong>Withdraw: Rs ${x.amount}</strong> (${x.method}) — <span class="status-${x.status}">${x.status}</span></div>`; });
+      box.innerHTML = html || "<p>No records found.</p>";
+    }
+  };
+
+  window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    const savedUid = localStorage.getItem("wg_uid");
+    if (savedUid) {
+      const snap = await getDoc(doc(db, "users", savedUid));
+      if (snap.exists()) startSession(snap.data());
+    }
+  });
+</script>
 </body>
 </html>
